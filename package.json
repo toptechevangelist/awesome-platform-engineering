@@ -10,7 +10,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "astro": "astro",
-    "verify": "node scripts/verify-build.mjs"
+    "verify": "node scripts/verify-build.mjs",
+    "verify:browser": "node scripts/verify-browser.mjs"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.2",
@@ -22,6 +23,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@types/node": "^24.0.0",
+    "axe-core": "4.10.3",
     "typescript": "^6.0.3"
   }
 }

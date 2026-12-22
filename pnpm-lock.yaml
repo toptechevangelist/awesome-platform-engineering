@@ -30,6 +30,9 @@ importers:
       '@types/node':
         specifier: ^24.0.0
         version: 24.19.5
+      axe-core:
+        specifier: 4.10.3
+        version: 4.10.3
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -795,6 +798,10 @@ packages:
     peerDependenciesMeta:
       '@astrojs/markdown-remark':
         optional: true
+
+  axe-core@4.10.3:
+    resolution: {integrity: sha512-Xm7bpRXnDSX2YE2YFfBk2FnF0ep6tmG7xPh8iHee8MIcrgq762Nkce856dYtJYLkuIoYZvGfTs/PbZhideTcEg==}
+    engines: {node: '>=4'}
 
   axobject-query@4.1.0:
     resolution: {integrity: sha512-qIj0G9wZbMGNLjLmg1PT6v2mE9AH2zlnADJD/2tC6E00hgmhUOfEB6greHPAfLRSufHqROIUTkw6E+M3lH0PTQ==}
@@ -2504,6 +2511,8 @@ snapshots:
       - tsx
       - uploadthing
       - yaml
+
+  axe-core@4.10.3: {}
 
   axobject-query@4.1.0: {}
 

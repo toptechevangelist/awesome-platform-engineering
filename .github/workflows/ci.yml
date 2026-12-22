@@ -33,3 +33,6 @@ jobs:
 
       - name: Verify single-page build
         run: pnpm verify
+
+      - name: Verify accessibility, layout, zoom and iframe (headless Chrome + axe-core)
+        run: pnpm verify:browser

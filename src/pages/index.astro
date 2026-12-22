@@ -38,10 +38,12 @@ function searchText(section: ListSection, entry: ListEntry) {
   description={siteConfig.description}
 >
   <div class="pe-brand sw-page">
+    <a class="sw-skip" href="#resources">跳到资源列表</a>
+
     <header class="sw-topbar">
       <div class="sw-container sw-topbar-inner">
         <a href="#top" class="sw-brand" aria-label={`${siteConfig.name} 顶部`}>
-          <img src="/favicon.png" alt="" width="24" height="24" />
+          <img src="/favicon.png" alt="" width="28" height="28" />
           <span class="sw-brand-text">
             <strong>Awesome Platform Engineering</strong>
             <small>Platform Engineering List</small>
@@ -50,8 +52,8 @@ function searchText(section: ListSection, entry: ListEntry) {
         <nav class="sw-topnav" aria-label="快捷链接">
           <a href="#resources">资源列表</a>
           <a href="#contribute">贡献指南</a>
-          <a href={siteConfig.github} target="_blank" rel="noopener noreferrer">GitHub <Icon name="arrow-up-right" class="size-3" /></a>
-          <a href={siteConfig.newIssue} target="_blank" rel="noopener noreferrer" class="sw-btn sw-btn-primary">提交资源 <Icon name="arrow-up-right" class="size-3" /></a>
+          <a href={siteConfig.github} target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only">（新窗口打开）</span> <Icon name="arrow-up-right" class="size-3" /></a>
+          <a href={siteConfig.newIssue} target="_blank" rel="noopener noreferrer" class="sw-btn sw-btn-primary">提交资源<span class="sr-only">（新窗口打开）</span> <Icon name="arrow-up-right" class="size-3" /></a>
         </nav>
       </div>
     </header>
@@ -67,7 +69,7 @@ function searchText(section: ListSection, entry: ListEntry) {
           <p class="pe-kicker">An awesome list of Platform Engineering</p>
           <h1 id="page-title">
             <span>Awesome</span>
-            <span class="sw-outline">平台工程</span>
+            <span class="sw-accent">平台工程</span>
           </h1>
           <div class="pe-sticker sw-sticker" aria-hidden="true">
             <span>Awesome</span>
@@ -94,15 +96,15 @@ function searchText(section: ListSection, entry: ListEntry) {
             </div>
           </dl>
           <div class="sw-hero-actions">
-            <a href="#resources" class="sw-btn sw-btn-primary">浏览资源 <Icon name="arrow-down" class="size-3" /></a>
-            <a href={siteConfig.github} target="_blank" rel="noopener noreferrer" class="sw-btn sw-btn-dark"><Icon name="github" class="size-3" /> GitHub 仓库</a>
+            <a href="#resources" class="sw-btn sw-btn-primary">浏览资源 <Icon name="arrow-down" class="size-3.5" /></a>
+            <a href={siteConfig.github} target="_blank" rel="noopener noreferrer" class="sw-btn sw-btn-dark"><Icon name="github" class="size-3.5" /> GitHub 仓库<span class="sr-only">（新窗口打开）</span></a>
           </div>
         </div>
       </div>
     </section>
 
-    <main id="resources" class="sw-container sw-main">
-      <section class="sw-controls" aria-label="筛选资源">
+    <main id="resources" class="sw-container sw-main" tabindex="-1">
+      <section class="sw-controls" aria-label="搜索与分类筛选">
         <div class="sw-controls-row">
           <label class="sw-search">
             <span class="sr-only">搜索资源</span>
@@ -113,14 +115,21 @@ function searchText(section: ListSection, entry: ListEntry) {
               placeholder="搜索名称、描述、站点或分类…"
               autocomplete="off"
               spellcheck="false"
+              aria-controls="resource-sections"
             />
           </label>
-          <p id="resource-count" class="sw-count" aria-live="polite">{list.totalResources} 条资源</p>
+          <p id="resource-count" class="sw-count" role="status" aria-live="polite">{list.totalResources} 条资源</p>
         </div>
         <div class="sw-filters" role="group" aria-label="按分类筛选">
-          <button type="button" class="sw-chip" data-filter="all" aria-pressed="true">全部 <span>{list.totalResources}</span></button>
+          <button type="button" class="sw-chip" data-filter="all" aria-pressed="true" aria-controls="resource-sections">全部 <span>{list.totalResources}</span></button>
           {sections.filter((section) => section.entries.length > 0).map((section) => (
-            <button type="button" class="sw-chip" data-filter={section.slug} aria-pressed="false">
+            <button
+              type="button"
+              class="sw-chip"
+              data-filter={section.slug}
+              aria-pressed="false"
+              aria-controls="resource-sections"
+            >
               {section.titleZh || section.titleEn} <span>{section.resourceCount}</span>
             </button>
           ))}
@@ -145,7 +154,7 @@ function searchText(section: ListSection, entry: ListEntry) {
           >
             <header class="sw-section-head">
               <div class="sw-section-title">
-                <span class="sw-num">{section.number}</span>
+                <span class="sw-num" aria-hidden="true">{section.number}</span>
                 <h2 id={`section-title-${section.slug}`}>{section.titleZh || section.titleEn}</h2>
                 <span class="sw-section-en">{section.titleEn}</span>
               </div>
@@ -154,7 +163,7 @@ function searchText(section: ListSection, entry: ListEntry) {
             {section.description && <p class="sw-section-desc">{section.description}</p>}
             {section.notesHtml && section.notesText && <div class="sw-section-notes sw-prose" set:html={section.notesHtml} />}
 
-            <div class="sw-grid">
+            <div class="sw-list">
               {section.entries.map((entry, index) => (
                 <article
                   class="sw-item"
@@ -162,40 +171,46 @@ function searchText(section: ListSection, entry: ListEntry) {
                   data-resource-item
                   data-count={countEntry(entry)}
                   data-category={section.slug}
-                  data-children={entry.children.length > 0 ? 'true' : undefined}
                   data-search={searchText(section, entry)}
                 >
-                  <div class="sw-item-top">
-                    <span class="sw-item-idx">{String(index + 1).padStart(2, '0')}</span>
-                    <span>{entry.date ?? entry.host ?? (entry.href ? '链接' : '社区信息')}</span>
-                  </div>
-                  {entry.source && <span class="sw-item-source">{entry.source}</span>}
-                  <h3 class="sw-item-title">
-                    {entry.href ? (
-                      <a href={entry.href} target="_blank" rel="noopener noreferrer">{entry.title}</a>
-                    ) : (
-                      entry.title
+                  <span class="sw-item-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                  <div class="sw-item-body">
+                    {(entry.date || entry.source) && (
+                      <div class="sw-item-meta">
+                        {entry.date && <span>{entry.date}</span>}
+                        {entry.source && <span>{entry.source}</span>}
+                      </div>
                     )}
-                  </h3>
-                  {entry.descriptionHtml && <div class="sw-prose sw-item-desc" set:html={entry.descriptionHtml} />}
-                  {entry.children.length > 0 && (
-                    <ul class="sw-children">
-                      {entry.children.map((child) => (
-                        <li data-resource-item>
-                          {child.href ? (
-                            <a href={child.href} target="_blank" rel="noopener noreferrer">{child.title}</a>
-                          ) : (
-                            <span>{child.title}</span>
-                          )}
-                          {child.descriptionHtml && <div class="sw-prose" set:html={child.descriptionHtml} />}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                  {entry.href && (
-                    <div class="sw-item-foot">
-                      <span>{entry.host ?? '外部链接'}</span>
-                      <a href={entry.href} target="_blank" rel="noopener noreferrer" aria-label={`打开 ${entry.title}`}>打开 <Icon name="arrow-up-right" class="size-3" /></a>
+                    <h3 class="sw-item-title">
+                      {entry.href ? (
+                        <a href={entry.href} target="_blank" rel="noopener noreferrer">
+                          {entry.title}<span class="sr-only">（新窗口打开）</span><Icon name="arrow-up-right" class="sw-item-arrow size-3.5" />
+                        </a>
+                      ) : (
+                        entry.title
+                      )}
+                    </h3>
+                    {entry.descriptionHtml && <div class="sw-prose sw-item-desc" set:html={entry.descriptionHtml} />}
+                    {entry.children.length > 0 && (
+                      <ul class="sw-children">
+                        {entry.children.map((child) => (
+                          <li data-resource-item>
+                            {child.href ? (
+                              <a href={child.href} target="_blank" rel="noopener noreferrer">
+                                {child.title}<span class="sr-only">（新窗口打开）</span>
+                              </a>
+                            ) : (
+                              <span>{child.title}</span>
+                            )}
+                            {child.descriptionHtml && <div class="sw-prose" set:html={child.descriptionHtml} />}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                  {entry.host && (
+                    <div class="sw-item-aside">
+                      <span class="sw-item-host">{entry.host}</span>
                     </div>
                   )}
                 </article>
@@ -217,9 +232,9 @@ function searchText(section: ListSection, entry: ListEntry) {
           </p>
         </div>
         <div class="sw-contribute-actions">
-          <a href={siteConfig.newIssue} target="_blank" rel="noopener noreferrer" class="sw-btn sw-btn-primary">提交新内容 Issue <Icon name="arrow-up-right" class="size-3" /></a>
-          <a href={siteConfig.readme} target="_blank" rel="noopener noreferrer" class="sw-btn sw-btn-dark">查看 README</a>
-          <a href={siteConfig.github} target="_blank" rel="noopener noreferrer" class="sw-btn sw-btn-dark"><Icon name="github" class="size-3" /> GitHub</a>
+          <a href={siteConfig.newIssue} target="_blank" rel="noopener noreferrer" class="sw-btn sw-btn-primary">提交新内容 Issue<span class="sr-only">（新窗口打开）</span> <Icon name="arrow-up-right" class="size-3.5" /></a>
+          <a href={siteConfig.readme} target="_blank" rel="noopener noreferrer" class="sw-btn sw-btn-dark">查看 README<span class="sr-only">（新窗口打开）</span></a>
+          <a href={siteConfig.github} target="_blank" rel="noopener noreferrer" class="sw-btn sw-btn-dark"><Icon name="github" class="size-3.5" /> GitHub<span class="sr-only">（新窗口打开）</span></a>
         </div>
       </div>
     </section>
@@ -228,14 +243,14 @@ function searchText(section: ListSection, entry: ListEntry) {
       <div class="sw-container sw-footer-inner">
         <p>
           <strong>Awesome Platform Engineering</strong> · 沿用
-          <a href={siteConfig.peCommunityBrand} target="_blank" rel="noopener noreferrer">PECommunity Platform Editorial</a>
+          <a href={siteConfig.peCommunityBrand} target="_blank" rel="noopener noreferrer">PECommunity Platform Editorial<span class="sr-only">（新窗口打开）</span></a>
           设计系统 · 内容由社区共同维护
         </p>
         <nav class="sw-footer-links" aria-label="页脚链接">
-          <a href={siteConfig.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href={siteConfig.readme} target="_blank" rel="noopener noreferrer">README</a>
-          <a href={siteConfig.githubIssues} target="_blank" rel="noopener noreferrer">Issues</a>
-          <a href={siteConfig.peCommunity} target="_blank" rel="noopener noreferrer">PECommunity</a>
+          <a href={siteConfig.github} target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only">（新窗口打开）</span></a>
+          <a href={siteConfig.readme} target="_blank" rel="noopener noreferrer">README<span class="sr-only">（新窗口打开）</span></a>
+          <a href={siteConfig.githubIssues} target="_blank" rel="noopener noreferrer">Issues<span class="sr-only">（新窗口打开）</span></a>
+          <a href={siteConfig.peCommunity} target="_blank" rel="noopener noreferrer">PECommunity<span class="sr-only">（新窗口打开）</span></a>
         </nav>
       </div>
     </footer>
@@ -249,8 +264,8 @@ function searchText(section: ListSection, entry: ListEntry) {
   const sectionNodes = Array.from(document.querySelectorAll<HTMLElement>('[data-category-section]'));
   const countLabel = document.getElementById('resource-count');
   const emptyState = document.getElementById('resource-empty');
-  const totalResources = document.getElementById('resource-sections')?.dataset.total ?? String(cards.length);
   const resetButton = document.getElementById('resource-reset');
+  const totalResources = document.getElementById('resource-sections')?.dataset.total ?? String(cards.length);
 
   let activeFilter = 'all';
 
@@ -267,7 +282,10 @@ function searchText(section: ListSection, entry: ListEntry) {
     }
 
     for (const sectionNode of sectionNodes) {
-      const visibleInSection = Array.from(sectionNode.querySelectorAll<HTMLElement>('[data-resource]:not([hidden])')).reduce((total, card) => total + Number(card.dataset.count ?? '1'), 0);
+      const visibleInSection = Array.from(sectionNode.querySelectorAll<HTMLElement>('[data-resource]:not([hidden])')).reduce(
+        (total, card) => total + Number(card.dataset.count ?? '1'),
+        0,
+      );
       sectionNode.hidden = visibleInSection === 0;
       const label = sectionNode.querySelector<HTMLElement>('.sw-section-count');
       const total = sectionNode.dataset.total ?? '0';

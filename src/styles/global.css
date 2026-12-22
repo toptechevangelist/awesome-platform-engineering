@@ -19,8 +19,9 @@
   --signal: #00a88f;
   --vermilion: #ff5a36;
   --mist: #b8b0d8;
-  --muted: #4f5651;
-  --border: rgb(16 22 20 / 32%);
+  --muted: #3f4743;
+  --teal-text: #005f52;
+  --border: rgb(16 22 20 / 36%);
 }
 
 *,
@@ -40,8 +41,8 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 12px;
-  line-height: 1.6;
+  font-size: 0.875rem;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }

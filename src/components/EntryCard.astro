@@ -1,0 +1,70 @@
+---
+import type { ListEntry } from '@/lib/list';
+import Icon from '@/components/Icon.astro';
+
+interface Props {
+  entry: ListEntry;
+  index: number;
+  featured?: boolean;
+}
+
+const { entry, index, featured = false } = Astro.props;
+---
+
+<article
+  class:list={[
+    'awesome-entry-card',
+    featured && 'is-featured',
+    entry.children.length > 0 && 'has-children',
+  ]}
+  id={entry.id}
+>
+  <div class="awesome-entry-meta">
+    <span class="awesome-entry-meta-left">
+      <span>{String(index).padStart(2, '0')}</span>
+      {entry.date && <span>{entry.date}</span>}
+      {entry.host && <span class="awesome-entry-host">{entry.host}</span>}
+    </span>
+    {entry.href && <Icon name="arrow-up-right" class="size-4" />}
+  </div>
+
+  {entry.source && <span class="awesome-entry-source">{entry.source}</span>}
+
+  <h3 class="awesome-entry-title">
+    {entry.href ? (
+      <a href={entry.href} target="_blank" rel="noopener noreferrer">{entry.title}</a>
+    ) : (
+      entry.title
+    )}
+  </h3>
+
+  {entry.descriptionHtml && (
+    <div class="awesome-entry-description" set:html={entry.descriptionHtml} />
+  )}
+
+  {entry.children.length > 0 && (
+    <ul class="awesome-entry-children">
+      {entry.children.map((child) => (
+        <li>
+          {child.href ? (
+            <a href={child.href} target="_blank" rel="noopener noreferrer">
+              {child.title}
+            </a>
+          ) : (
+            <span>{child.title}</span>
+          )}
+          {child.descriptionHtml && <div class="awesome-child-description" set:html={child.descriptionHtml} />}
+        </li>
+      ))}
+    </ul>
+  )}
+
+  <div class="awesome-entry-footer">
+    <span>{entry.href ? `访问 ${entry.host ?? '资源'}` : '社区信息'}</span>
+    {entry.href && (
+      <a href={entry.href} target="_blank" rel="noopener noreferrer">
+        打开链接 <Icon name="arrow-up-right" class="size-3.5" />
+      </a>
+    )}
+  </div>
+</article>

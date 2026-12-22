@@ -1,0 +1,173 @@
+---
+import MainLayout from '@/layouts/main.astro';
+import PageHero from '@/components/PageHero.astro';
+import Icon from '@/components/Icon.astro';
+import { getAwesomeList, getAllResources } from '@/lib/list';
+
+const list = getAwesomeList();
+const allResources = getAllResources();
+const filterSections = list.contentSections.filter((section) => section.entries.length > 0);
+
+const rows = allResources.map(({ section, entry, parentTitle }, index) => ({
+  section,
+  entry,
+  parentTitle,
+  index,
+  search: [
+    entry.title,
+    entry.descriptionText,
+    entry.source,
+    entry.host,
+    section.titleZh,
+    section.titleEn,
+    entry.date,
+    parentTitle,
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .toLocaleLowerCase('zh-CN'),
+}));
+---
+
+<MainLayout
+  title="全部资源 - Awesome Platform Engineering"
+  description="检索 awesome-platform-engineering 的全部平台工程资源，按分类筛选并支持关键词搜索。"
+>
+  <PageHero
+    eyebrow="Awesome PE / Resources"
+    title="全部资源，一处检索。"
+    description="按分类筛选或输入关键词，在平台工程工具、社区、书籍与中英文文章中快速定位需要的内容。"
+    count={rows.length}
+    countLabel="Resources"
+  />
+
+  <main class="pe-brand">
+    <section class="pe-section pe-paper" aria-labelledby="resources-title">
+      <div class="pe-section-label"><span>Index</span> Resource directory</div>
+      <h2 id="resources-title" class="sr-only">全部资源</h2>
+
+      <div class="awesome-filter-bar" id="search">
+        <div class="awesome-filter-buttons" role="group" aria-label="按分类筛选">
+          <button type="button" class="awesome-filter-button" data-section="all" aria-pressed="true">全部</button>
+          {filterSections.map((section) => (
+            <button type="button" class="awesome-filter-button" data-section={section.slug} aria-pressed="false">
+              {section.titleZh || section.titleEn}
+            </button>
+          ))}
+        </div>
+        <label class="awesome-search-field">
+          <span class="sr-only">搜索资源</span>
+          <Icon name="search" />
+          <input
+            id="resource-search"
+            type="search"
+            placeholder="搜索名称、描述、站点或分类……"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </label>
+        <p id="resource-count" class="font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground" aria-live="polite">
+          {String(rows.length).padStart(2, '0')} 条资源
+        </p>
+      </div>
+
+      <div class="awesome-resource-list" id="resource-list">
+        {rows.map(({ section, entry, parentTitle, index, search }) => (
+          <article
+            class="awesome-resource-row"
+            data-resource-row
+            data-section={section.slug}
+            data-search={search}
+          >
+            <span class="awesome-resource-index">{String(index + 1).padStart(3, '0')}</span>
+            <div class="awesome-resource-main">
+              <div class="awesome-resource-meta">
+                <span>{section.number} / {section.titleZh || section.titleEn}</span>
+                {parentTitle && <span>↳ {parentTitle}</span>}
+                {entry.date && <span>{entry.date}</span>}
+                {entry.host && <span>{entry.host}</span>}
+                {entry.source && <span>{entry.source}</span>}
+              </div>
+              <h2>
+                {entry.href ? (
+                  <a href={entry.href} target="_blank" rel="noopener noreferrer">{entry.title}</a>
+                ) : entry.title}
+              </h2>
+              {entry.descriptionHtml && (
+                <div class="awesome-resource-description" set:html={entry.descriptionHtml} />
+              )}
+            </div>
+            {entry.href && (
+              <a class="awesome-resource-arrow" href={entry.href} target="_blank" rel="noopener noreferrer">
+                访问 <Icon name="arrow-up-right" class="size-3.5" />
+              </a>
+            )}
+          </article>
+        ))}
+      </div>
+
+      <div id="resource-empty" class="awesome-empty hidden">
+        <p class="font-serif text-2xl font-bold">没有找到匹配的资源</p>
+        <p class="mt-2 text-sm text-muted-foreground">试试更短的关键词，或清除分类筛选。</p>
+        <button id="resource-reset" type="button">清除筛选条件</button>
+      </div>
+    </section>
+  </main>
+</MainLayout>
+
+<script>
+  const searchInput = document.getElementById('resource-search') as HTMLInputElement | null;
+  const rows = Array.from(document.querySelectorAll<HTMLElement>('[data-resource-row]'));
+  const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.awesome-filter-button'));
+  const countLabel = document.getElementById('resource-count');
+  const emptyState = document.getElementById('resource-empty');
+  const resetButton = document.getElementById('resource-reset');
+
+  let activeSection = 'all';
+
+  function applyFilters() {
+    const query = (searchInput?.value ?? '').trim().toLocaleLowerCase('zh-CN');
+    let visible = 0;
+
+    for (const row of rows) {
+      const sectionMatch = activeSection === 'all' || row.dataset.section === activeSection;
+      const queryMatch = !query || (row.dataset.search ?? '').includes(query);
+      const show = sectionMatch && queryMatch;
+      row.hidden = !show;
+      if (show) visible += 1;
+    }
+
+    if (countLabel) {
+      countLabel.textContent = `${String(visible).padStart(2, '0')} 条资源`;
+    }
+    emptyState?.classList.toggle('hidden', visible !== 0);
+  }
+
+  for (const button of filterButtons) {
+    button.addEventListener('click', () => {
+      activeSection = button.dataset.section ?? 'all';
+      for (const item of filterButtons) {
+        item.setAttribute('aria-pressed', String(item === button));
+      }
+      applyFilters();
+    });
+  }
+
+  searchInput?.addEventListener('input', applyFilters);
+
+  resetButton?.addEventListener('click', () => {
+    activeSection = 'all';
+    if (searchInput) searchInput.value = '';
+    for (const item of filterButtons) {
+      item.setAttribute('aria-pressed', String(item.dataset.section === 'all'));
+    }
+    applyFilters();
+    searchInput?.focus();
+  });
+
+  const initialHash = window.location.hash;
+  if (initialHash.startsWith('#s')) {
+    // Reserved for future deep links into a specific resource.
+  }
+  applyFilters();
+</script>

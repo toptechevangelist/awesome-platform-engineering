@@ -1,0 +1,25 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  description?: string;
+  href?: string;
+  linkLabel?: string;
+}
+
+const { eyebrow, title, description, href, linkLabel = '查看全部' } = Astro.props;
+---
+
+<div class="mb-10 flex flex-col gap-6 sm:mb-14 sm:flex-row sm:items-end sm:justify-between">
+  <div class="max-w-3xl">
+    <p class="eyebrow mb-4 text-primary">{eyebrow}</p>
+    <h2 class="text-3xl font-semibold tracking-[-0.04em] text-balance sm:text-4xl lg:text-5xl">{title}</h2>
+    {description && <p class="mt-4 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">{description}</p>}
+  </div>
+  {href && (
+    <a href={href} class="group inline-flex shrink-0 items-center gap-2 text-sm font-medium text-foreground">
+      {linkLabel}
+      <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+    </a>
+  )}
+</div>

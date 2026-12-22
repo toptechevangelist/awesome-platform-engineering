@@ -1,0 +1,104 @@
+---
+import type { GetStaticPaths } from 'astro';
+import MainLayout from '@/layouts/main.astro';
+import EntryCard from '@/components/EntryCard.astro';
+import Icon from '@/components/Icon.astro';
+import { getAwesomeList, type ListSection } from '@/lib/list';
+
+export const getStaticPaths: GetStaticPaths = () => {
+  const list = getAwesomeList();
+  return list.sections.map((section) => ({
+    params: { slug: section.slug },
+    props: { section },
+  }));
+};
+
+interface Props {
+  section: ListSection;
+}
+
+const { section } = Astro.props;
+const list = getAwesomeList();
+const contentIndex = list.contentSections.findIndex((item) => item.id === section.id);
+const previous = contentIndex > 0 ? list.contentSections[contentIndex - 1] : undefined;
+const next = contentIndex >= 0 && contentIndex < list.contentSections.length - 1
+  ? list.contentSections[contentIndex + 1]
+  : undefined;
+---
+
+<MainLayout
+  title={`${section.titleZh || section.titleEn} - Awesome Platform Engineering`}
+  description={`${section.description} 共收录 ${section.resourceCount} 条资源。`}
+>
+  <header class="pe-brand awesome-section-hero" style={`--pe-accent:${section.accent}`}>
+    <div class="awesome-section-hero-inner">
+      <div class="pe-cover-meta">
+        <span>Section {section.number} / {section.titleEn}</span>
+        <span>Awesome Platform Engineering</span>
+      </div>
+      <div class="awesome-section-hero-grid">
+        <div>
+          <p class="pe-kicker">{section.titleEn}</p>
+          <h1>{section.titleZh || section.titleEn}</h1>
+        </div>
+        <div class="awesome-section-hero-aside">
+          <p>{section.description}</p>
+          <div class="awesome-count">
+            <strong>{String(section.resourceCount).padStart(2, '0')}</strong>
+            <span>Resources</span>
+          </div>
+          <a href="/categories">← 返回全部分类</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="pe-brand">
+    <section class="pe-section pe-paper">
+      <div class="pe-section-label">
+        <span>{section.number}</span>
+        <span class="normal-case tracking-normal">{section.titleEn}</span>
+      </div>
+
+      {section.notesHtml && (
+        <div class="awesome-note-box awesome-prose mb-12">
+          <span>Note / 说明</span>
+          <div set:html={section.notesHtml} />
+        </div>
+      )}
+
+      {section.entries.length > 0 ? (
+        <div class="awesome-entry-grid">
+          {section.entries.map((entry, index) => (
+            <EntryCard entry={entry} index={index + 1} featured={index === 0 && section.entries.length > 2} />
+          ))}
+        </div>
+      ) : (
+        <div class="awesome-note-box">
+          <span>Contribute</span>
+          <p class="awesome-prose">
+            这个分类正在持续完善中。欢迎通过 GitHub Issue 或 PR 提交相关资源，让列表继续生长。
+          </p>
+          <a href="/contribute" class="awesome-inline-link mt-5">查看贡献指南 <Icon name="arrow-right" class="size-3.5" /></a>
+        </div>
+      )}
+
+      {(previous || next) && (
+        <nav class="mt-14 grid gap-4 border-t-2 border-foreground pt-8 sm:grid-cols-2" aria-label="相邻分类">
+          {previous ? (
+            <a href={previous.href} class="group block border-2 border-foreground bg-card p-6 transition hover:-translate-y-0.5 hover:shadow-[5px_5px_0_#b8b0d8]">
+              <span class="font-mono text-[0.65rem] uppercase tracking-[0.1em] text-muted-foreground">← Previous / {previous.number}</span>
+              <strong class="mt-2 block font-serif text-xl">{previous.titleZh || previous.titleEn}</strong>
+            </a>
+          ) : <span />}
+          {next && (
+            <a href={next.href} class="group block border-2 border-foreground bg-card p-6 text-right transition hover:-translate-y-0.5 hover:shadow-[5px_5px_0_#b8b0d8]">
+              <span class="font-mono text-[0.65rem] uppercase tracking-[0.1em] text-muted-foreground">Next / {next.number} →</span>
+              <strong class="mt-2 block font-serif text-xl">{next.titleZh || next.titleEn}</strong>
+            </a>
+          )}
+        </nav>
+      )}
+    </section>
+  </main>
+</MainLayout>

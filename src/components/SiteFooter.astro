@@ -1,0 +1,71 @@
+---
+import { siteConfig } from '@/config/site';
+import { navConfig } from '@/config/nav';
+import { getAwesomeList } from '@/lib/list';
+import Icon from '@/components/Icon.astro';
+
+const list = getAwesomeList();
+const featuredCategories = list.contentSections.slice(0, 5);
+---
+
+<footer class="pe-brand pe-site-footer border-t-2">
+  <div class="site-container py-14 sm:py-16">
+    <div class="grid gap-12 lg:grid-cols-[1.4fr_0.8fr_0.8fr_1fr]">
+      <div class="max-w-sm">
+        <a href="/" class="flex items-center gap-3">
+          <img src="/favicon.png" alt="" class="size-9 rounded-lg" width="36" height="36" />
+          <span class="font-bold">Awesome Platform Engineering</span>
+        </a>
+        <p class="mt-5 text-sm leading-7 text-muted-foreground">
+          一份开放共建的平台工程资源列表，沿用 PECommunity Platform Editorial 设计系统。
+        </p>
+        <p class="mt-5 font-mono text-xs tracking-[0.14em] text-primary">CURATED IN THE OPEN</p>
+      </div>
+      <div>
+        <h2 class="eyebrow text-muted-foreground">Explore</h2>
+        <ul class="mt-5 space-y-3 text-sm">
+          {navConfig.footerExplore.map((item) => (
+            <li><a class="transition-colors hover:text-primary" href={item.href}>{item.title}</a></li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2 class="eyebrow text-muted-foreground">Categories</h2>
+        <ul class="mt-5 space-y-3 text-sm">
+          {featuredCategories.map((section) => (
+            <li><a class="transition-colors hover:text-primary" href={section.href}>{section.titleZh || section.titleEn}</a></li>
+          ))}
+          <li><a class="transition-colors hover:text-primary" href="/categories">全部分类</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="eyebrow text-muted-foreground">Contribute</h2>
+        <p class="mt-5 text-sm leading-6 text-muted-foreground">
+          发现新的工具、文章或社区资源？欢迎通过 Issue 或 PR 一起维护这份列表。
+        </p>
+        <a href={siteConfig.github} target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-2 text-sm font-medium hover:text-primary">
+          <Icon name="github" class="size-4" /> 在 GitHub 参与共建 <Icon name="arrow-up-right" class="size-3.5" />
+        </a>
+      </div>
+    </div>
+    <div class="mt-12 border-t pt-6">
+      <h2 class="eyebrow text-muted-foreground">Friendly links</h2>
+      <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm">
+        {siteConfig.friendlyLinks.map((link) => (
+          <li>
+            <a href={link.href} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:text-primary">
+              {link.title}<Icon name="arrow-up-right" class="size-3" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="mt-14 flex flex-col gap-3 border-t pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+      <p>© {new Date().getFullYear()} awesome-platform-engineering. 内容由社区共同维护，遵循原仓库许可与署名约定。</p>
+      <div class="flex gap-4">
+        <a href={siteConfig.readme} target="_blank" rel="noopener noreferrer" class="hover:text-primary">原始 README</a>
+        <a href={siteConfig.peCommunityBrand} target="_blank" rel="noopener noreferrer" class="hover:text-primary">Platform Editorial</a>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,37 @@
+---
+import '@/styles/global.css';
+import SiteNav from '@/components/SiteNav.astro';
+import SiteFooter from '@/components/SiteFooter.astro';
+import BackToTop from '@/components/BackToTop.astro';
+import Seo from '@/components/Seo.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  keywords?: string[];
+  noindex?: boolean;
+}
+
+const seoProps = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Seo {...seoProps}>
+      <slot name="head" />
+    </Seo>
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <SiteNav />
+    <div class="flex-1">
+      <slot />
+    </div>
+    <SiteFooter />
+    <BackToTop />
+  </body>
+</html>

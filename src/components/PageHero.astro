@@ -1,0 +1,45 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  description: string;
+  count?: number;
+  countLabel?: string;
+  meta?: string;
+  accent?: string;
+  accentLabel?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  description,
+  count,
+  countLabel = 'Resources',
+  meta = 'Awesome Platform Engineering',
+  accent = '#00a88f',
+  accentLabel = 'Platform Editorial',
+} = Astro.props;
+---
+
+<header class="pe-brand pe-page-hero" style={`--page-accent:${accent}`}>
+  <div class="pe-page-hero-inner">
+    <div class="pe-cover-meta"><span>{eyebrow}</span><span>{meta}</span></div>
+    <div class="pe-page-hero-grid">
+      <div>
+        <p class="pe-kicker">{accentLabel}</p>
+        <h1>{title}</h1>
+      </div>
+      <div class="pe-page-hero-aside">
+        <p>{description}</p>
+        {typeof count === 'number' && (
+          <div class="pe-page-hero-count">
+            <strong>{String(count).padStart(2, '0')}</strong>
+            <span>{countLabel}</span>
+          </div>
+        )}
+      </div>
+    </div>
+    <div class="pe-page-hero-slot"><slot /></div>
+  </div>
+</header>

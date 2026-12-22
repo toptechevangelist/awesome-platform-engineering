@@ -1,0 +1,135 @@
+---
+import MainLayout from '@/layouts/main.astro';
+import Icon from '@/components/Icon.astro';
+import { getAwesomeList } from '@/lib/list';
+import { siteConfig } from '@/config/site';
+
+const list = getAwesomeList();
+const palette = [
+  { name: '炭黑', english: 'Ink', hex: '#101614', text: '#F2EADB' },
+  { name: '宣纸', english: 'Paper', hex: '#F2EADB', text: '#101614' },
+  { name: '信号青', english: 'Signal', hex: '#00A88F', text: '#101614' },
+  { name: '朱红', english: 'Vermilion', hex: '#FF5A36', text: '#101614' },
+  { name: '雾紫', english: 'Mist', hex: '#B8B0D8', text: '#101614' },
+];
+---
+
+<MainLayout
+  title="关于本站 - Awesome Platform Engineering"
+  description="Awesome Platform Engineering 是一份开放共建的平台工程资源列表，沿用 PECommunity 新网站 Platform Editorial 设计系统。"
+>
+  <main class="pe-brand">
+    <section class="pe-about-hero">
+      <div class="pe-cover-meta"><span>About Awesome Platform Engineering</span><span>Curated in the open</span></div>
+      <div class="pe-about-hero-grid">
+        <div>
+          <p class="pe-kicker">An awesome list for platformers</p>
+          <h1>一份列表，<br /><span>一座索引。</span></h1>
+        </div>
+        <div class="pe-about-hero-copy">
+          <p>awesome-platform-engineering 汇集平台工程领域的概念、规范、解决方案、项目、社区、书籍、博客与中英文文章，让分散的知识拥有清晰的结构与入口。</p>
+          <a href={siteConfig.github} target="_blank" rel="noopener noreferrer">
+            在 GitHub 查看仓库 <Icon name="arrow-up-right" class="size-4" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="pe-section pe-paper">
+      <div class="pe-section-label"><span>01</span> About the list</div>
+      <div class="pe-section-intro pe-intro-grid">
+        <h2>内容来自仓库，<br />结构服务阅读。</h2>
+        <div class="pe-intro-copy">
+          <p>网站以仓库根目录的 <code>README.md</code> 为唯一内容源。构建时自动解析章节、条目、嵌套子项与说明，生成独立的分类页面与可筛选的资源目录。</p>
+          <p>当前收录 {list.contentSections.length} 个资源分类、{list.totalResources} 条资料条目，覆盖 {list.totalDomains} 个来源站点。原始列表继续保留在 README 中，既能直接在 GitHub 阅读，也能通过本网站更高效地检索。</p>
+        </div>
+      </div>
+      <div class="pe-principles">
+        <div>
+          <span>01 / Single source</span>
+          <h3>README 驱动</h3>
+          <p>新增或修改资源只需更新 README.md，无需同步维护两份列表内容。</p>
+        </div>
+        <div>
+          <span>02 / Open list</span>
+          <h3>开放共建</h3>
+          <p>通过 Issue 与 PR 提交新资源、修正描述或改进网站实现，让列表持续生长。</p>
+        </div>
+        <div>
+          <span>03 / Static &amp; fast</span>
+          <h3>静态输出</h3>
+          <p>使用 Astro 构建为纯静态站点，可直接部署到任意静态托管平台。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pe-section pe-color-section" aria-labelledby="design-title">
+      <div class="pe-section-label"><span>02</span> Design system</div>
+      <div class="pe-section-heading">
+        <h2 id="design-title">沿用 Platform Editorial，<br />让列表也有编辑感。</h2>
+        <p>网站沿用 PECommunity 新网站的 Platform Editorial 设计系统：炭黑与宣纸建立阅读秩序，信号青与朱红标记连接和行动，雾紫为知识保留呼吸空间。</p>
+      </div>
+      <div class="pe-palette">
+        {palette.map((color) => (
+          <div class="pe-color" style={`--swatch:${color.hex};--swatch-text:${color.text}`}>
+            <div class="pe-color-top"><span>{color.english}</span><span>{color.hex}</span></div>
+            <div class="pe-color-name">{color.name}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="pe-section pe-type-section" aria-labelledby="type-title">
+      <div class="pe-section-label"><span>03</span> Typography &amp; geometry</div>
+      <div class="pe-type-grid">
+        <div>
+          <h2 id="type-title">宋体写标题，<br />等宽记索引。</h2>
+          <p class="pe-type-description">标题与正文延续 PECommunity 新网站的字体搭配：Noto Serif SC 带来中文出版物的编辑感，IBM Plex Mono 承载编号、来源与技术语境。</p>
+          <div class="pe-geometry-tags">
+            <span>Platform Editorial</span>
+            <span>Editorial cards</span>
+            <span>Open list</span>
+            <span>Static &amp; accessible</span>
+          </div>
+        </div>
+        <div class="pe-type-specimen">
+          <span class="pe-type-caption">Noto Serif SC / Display</span>
+          <div class="pe-serif-sample">平台工程</div>
+          <div class="pe-type-row"><span>把值得被看见的资源，整理成清晰的入口。</span><span>标题 / 50—160</span></div>
+          <div class="pe-mono-sample">AWESOME PLATFORM ENGINEERING / EST. 2026</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pe-section pe-paper">
+      <div class="pe-section-label"><span>04</span> Credits &amp; links</div>
+      <div class="pe-section-heading">
+        <h2>站在开放社区的<br />设计实践之上。</h2>
+        <div class="pe-section-side">
+          <p>视觉语言与组件样式参考自 PECommunity 新网站（Astro + Tailwind CSS 的 Platform Editorial 实现）。本站独立构建与部署，内容与设计规范保持同一脉络。</p>
+        </div>
+      </div>
+      <div class="mt-12 flex flex-wrap gap-4">
+        <a href={siteConfig.peCommunity} target="_blank" rel="noopener noreferrer" class="awesome-inline-link">
+          PECommunity <Icon name="arrow-up-right" class="size-3.5" />
+        </a>
+        <a href={siteConfig.peCommunityBrand} target="_blank" rel="noopener noreferrer" class="awesome-inline-link">
+          Platform Editorial 品牌视觉 <Icon name="arrow-up-right" class="size-3.5" />
+        </a>
+        <a href="https://github.com/PECommunity/website" target="_blank" rel="noopener noreferrer" class="awesome-inline-link">
+          PECommunity/website 实现参考 <Icon name="arrow-up-right" class="size-3.5" />
+        </a>
+      </div>
+    </section>
+
+    <section class="pe-about-join">
+      <p class="pe-kicker">Explore the list</p>
+      <h2>从分类开始，<br />找到你的下一条实践线索。</h2>
+      <div>
+        <a href="/resources">浏览全部资源 <Icon name="arrow-right" class="size-4" /></a>
+        <a href="/categories">查看资源分类</a>
+        <a href="/contribute">参与共建</a>
+      </div>
+    </section>
+  </main>
+</MainLayout>

@@ -1,0 +1,45 @@
+---
+import MainLayout from '@/layouts/main.astro';
+import PageHero from '@/components/PageHero.astro';
+import Icon from '@/components/Icon.astro';
+import { getAwesomeList } from '@/lib/list';
+
+const list = getAwesomeList();
+const categories = [...list.contentSections, ...(list.contribution ? [list.contribution] : [])];
+---
+
+<MainLayout
+  title="资源分类 - Awesome Platform Engineering"
+  description="按主题浏览 awesome-platform-engineering 的平台工程资源分类：概念、规范、项目、社区、书籍、博客与文章。"
+>
+  <PageHero
+    eyebrow="Awesome PE / Categories"
+    title="每一个分类，都是一条实践路径。"
+    description="从概念与术语出发，经过规范、项目与社区，再进入书籍、博客和中英文文章。选择任意分类查看完整条目。"
+    count={list.contentSections.length}
+    countLabel="Categories"
+  />
+
+  <main class="pe-brand">
+    <section class="pe-section pe-paper" aria-labelledby="categories-title">
+      <div class="pe-section-label"><span>Index</span> Categories</div>
+      <h2 id="categories-title" class="sr-only">全部分类</h2>
+      <div class="awesome-category-overview">
+        {categories.map((section) => (
+          <a class="awesome-category-row" href={section.href}>
+            <span class="awesome-category-row-number">{section.number}</span>
+            <div class="awesome-category-row-copy">
+              <span>{section.titleEn}</span>
+              <h2>{section.titleZh || section.titleEn}</h2>
+              <p>{section.description}</p>
+            </div>
+            <div class="awesome-category-row-action">
+              <span>{section.resourceCount} 条资源</span>
+              <Icon name="arrow-up-right" class="size-5" />
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+</MainLayout>

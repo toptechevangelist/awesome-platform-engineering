@@ -1,0 +1,178 @@
+---
+import MainLayout from '@/layouts/main.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import Icon from '@/components/Icon.astro';
+import { getAwesomeList } from '@/lib/list';
+import { siteConfig } from '@/config/site';
+
+const list = getAwesomeList();
+const featuredIds = [2, 5, 7, 8, 9, 10];
+const featuredSections = list.contentSections.filter((section) => featuredIds.includes(section.id));
+const featuredEntries = featuredIds.flatMap((id) => {
+  const section = list.contentSections.find((item) => item.id === id);
+  const entry = section?.entries[0];
+  return section && entry ? [{ section, entry }] : [];
+});
+const stats = [
+  { value: list.contentSections.length, label: '资源分类', suffix: '类' },
+  { value: list.totalResources, label: '资料条目', suffix: '条' },
+  { value: list.totalDomains, label: '来源站点', suffix: '个' },
+  { value: list.totalLinks, label: '关联链接', suffix: '条' },
+];
+---
+
+<MainLayout
+  title={`${siteConfig.name} — 平台工程资源列表`}
+  description={siteConfig.description}
+>
+  <main class="pe-brand">
+    <section class="pe-cover pe-home-cover awesome-home-cover" aria-labelledby="home-title">
+      <div class="pe-cover-grid" aria-hidden="true"></div>
+      <header class="pe-cover-meta">
+        <span>Awesome Platform Engineering / Vol. 01</span>
+        <span>Open List · Community Curated</span>
+      </header>
+      <div class="pe-cover-title">
+        <p class="pe-kicker">An awesome list of Platform Engineering</p>
+        <h1 id="home-title">
+          <span>平台</span>
+          <span class="pe-outline">工程</span>
+        </h1>
+        <div class="pe-sticker" aria-hidden="true">
+          <span>Awesome</span>
+          <strong>List!</strong>
+          <span>Curated in the open</span>
+        </div>
+        <div class="pe-star" aria-hidden="true"></div>
+      </div>
+      <div class="pe-cover-bottom">
+        <p class="pe-manifesto">一份列表，<br />连接平台工程的每一次实践。</p>
+        <div class="pe-cover-intro">
+          <p>汇集概念、规范、解决方案、项目、社区、书籍、博客与中英文文章，把值得被看见的平台工程资源整理成一份开放、可检索、可持续更新的列表。</p>
+          <div class="awesome-cover-actions">
+            <a href="/resources">浏览全部资源 <Icon name="arrow-right" class="size-4" /></a>
+            <a href="/contribute">在 GitHub 参与共建 <Icon name="arrow-up-right" class="size-4" /></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="pe-stats">
+      <div class="grid grid-cols-2 divide-x divide-y border-y sm:grid-cols-4 sm:divide-y-0">
+        {stats.map((stat) => (
+          <div class="px-5 py-7 sm:px-8 sm:py-9">
+            <div class="flex items-baseline gap-1.5">
+              <strong class="font-mono text-3xl font-light tracking-[-0.06em] sm:text-4xl">{stat.value}</strong>
+              <span class="text-xs text-muted-foreground">{stat.suffix}</span>
+            </div>
+            <p class="mt-2 text-xs text-muted-foreground">{stat.label}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <section class="pe-section pe-paper" aria-labelledby="directory-title">
+      <div class="pe-section-label"><span>01</span> Directory</div>
+      <SectionHeading
+        eyebrow="Awesome PE / Categories"
+        title="按主题，找到你需要的平台工程资源。"
+        description="从基础概念到落地项目，从社区活动到中英文实践文章。每个分类都保留原始资源链接与说明，并支持全文检索。"
+        href="/categories"
+        linkLabel="查看全部分类"
+      />
+      <div class="pe-home-issues awesome-home-issues">
+        {list.contentSections.map((section) => (
+          <a href={section.href}>
+            <span>{section.number} / {section.titleEn}</span>
+            <strong>{section.titleZh || section.titleEn}</strong>
+            <span class="mt-3 font-mono text-xs normal-case tracking-normal text-muted-foreground">{section.resourceCount} 条资源</span>
+            <Icon name="arrow-up-right" class="size-5" />
+          </a>
+        ))}
+        <a href="/contribute">
+          <span>11 / Contribute</span>
+          <strong>贡献指南</strong>
+          <span class="mt-3 font-mono text-xs normal-case tracking-normal text-muted-foreground">一起完善这份列表</span>
+          <Icon name="arrow-up-right" class="size-5" />
+        </a>
+        <a href="/about">
+          <span>12 / About</span>
+          <strong>关于本站</strong>
+          <span class="mt-3 font-mono text-xs normal-case tracking-normal text-muted-foreground">设计与数据来源</span>
+          <Icon name="arrow-up-right" class="size-5" />
+        </a>
+      </div>
+    </section>
+
+    <section class="pe-section pe-home-journal" aria-labelledby="featured-title">
+      <div class="pe-section-label"><span>02</span> Selected resources</div>
+      <div class="pe-home-journal-head">
+        <div>
+          <p class="pe-kicker">Editor’s picks / 编辑精选</p>
+          <h2 id="featured-title">从项目实践，<br /><span>到一线经验。</span></h2>
+        </div>
+        <div>
+          <p>每个主题抽取一条代表性资源：先看工具与项目，再读来自团队与社区的长期输出。</p>
+          <a href="/resources" class="pe-text-link">检索全部资源 <Icon name="arrow-right" class="size-4" /></a>
+        </div>
+      </div>
+      <div class="awesome-entry-grid is-three">
+        {featuredEntries.map(({ section, entry }, index) => (
+          <article class="awesome-entry-card">
+            <div class="awesome-entry-meta">
+              <span>{section.number} / {section.titleZh}</span>
+              <span>{String(index + 1).padStart(2, '0')}</span>
+            </div>
+            <h3 class="awesome-entry-title">
+              {entry.href ? (
+                <a href={entry.href} target="_blank" rel="noopener noreferrer">{entry.title}</a>
+              ) : entry.title}
+            </h3>
+            {entry.descriptionHtml && <div class="awesome-entry-description" set:html={entry.descriptionHtml} />}
+            <div class="awesome-entry-footer">
+              <a href={section.href}>查看分类 <Icon name="arrow-right" class="size-3.5" /></a>
+              {entry.host && <span>{entry.host}</span>}
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="mt-8 font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
+        收录 {featuredSections.length} 个代表分类 · 持续从 README 自动同步
+      </p>
+    </section>
+
+    <section class="pe-section pe-paper" aria-labelledby="tools-title">
+      <div class="pe-section-label"><span>03</span> Explore & contribute</div>
+      <SectionHeading
+        eyebrow="Open by design"
+        title="从理解分类，到参与共建。"
+        description="网站以仓库 README.md 为唯一内容源，构建时自动解析所有分类、条目与说明。发现遗漏或新的资源，直接提交 Issue 或 PR。"
+      />
+      <div class="pe-tool-grid">
+        <a href="/resources" class="pe-tool-knowledge">
+          <Icon name="network" class="size-8" />
+          <span class="pe-tool-index">All resources / {list.totalResources} entries</span>
+          <h3>资源<br />检索目录</h3>
+          <p>按关键词与分类筛选全部资源，快速定位工具、文章、社区与书籍。</p>
+          <span class="pe-text-link">打开资源目录 <Icon name="arrow-right" class="size-4" /></span>
+        </a>
+        <a href="/contribute" class="pe-tool-pemm">
+          <span class="pe-tool-index">Contribute / Issue &amp; PR</span>
+          <h3>参与<br />列表共建</h3>
+          <p>提交新内容、修正描述或完善网站，让这份列表持续生长。</p>
+          <span class="pe-text-link">查看贡献指南 <Icon name="arrow-up-right" class="size-4" /></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="pe-about-join">
+      <p class="pe-kicker">Curated in the open</p>
+      <h2>发现值得分享的资源，<br />就把它加进列表。</h2>
+      <div>
+        <a href={siteConfig.newIssue} target="_blank" rel="noopener noreferrer">提交新内容 Issue <Icon name="arrow-up-right" class="size-4" /></a>
+        <a href={siteConfig.github} target="_blank" rel="noopener noreferrer"><Icon name="github" class="size-4" /> GitHub 仓库</a>
+        <a href="/contribute">阅读贡献指南</a>
+      </div>
+    </section>
+  </main>
+</MainLayout>

@@ -9,10 +9,10 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "astro": "astro"
+    "astro": "astro",
+    "verify": "node scripts/verify-build.mjs"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.8",
     "@fontsource/ibm-plex-mono": "^5.3.2",
     "@fontsource/noto-serif-sc": "^5.3.2",
     "@tailwindcss/vite": "^4.3.5",

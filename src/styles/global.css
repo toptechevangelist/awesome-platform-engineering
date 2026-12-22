@@ -6,123 +6,91 @@
 @import './editorial.css';
 @import './awesome.css';
 
-@custom-variant dark (&:is(.dark *));
-
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 6px);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-brand-soft: var(--brand-soft);
-  --color-brand-strong: var(--brand-strong);
   --font-sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', 'SFMono-Regular', monospace;
   --font-display: 'Noto Serif SC', 'Songti SC', serif;
 }
 
 :root {
-  --radius: 0.125rem;
-  --background: #f2eadb;
-  --foreground: #101614;
+  --ink: #101614;
+  --paper: #f2eadb;
   --card: #f7f0e4;
-  --card-foreground: #101614;
-  --popover: #f2eadb;
-  --popover-foreground: #101614;
-  --primary: #006f60;
-  --primary-foreground: #f2eadb;
-  --secondary: #e8dfcf;
-  --secondary-foreground: #101614;
-  --muted: #e8dfcf;
-  --muted-foreground: #4f5651;
-  --accent: #b8b0d8;
-  --accent-foreground: #101614;
-  --destructive: #c53b24;
+  --signal: #00a88f;
+  --vermilion: #ff5a36;
+  --mist: #b8b0d8;
+  --muted: #4f5651;
   --border: rgb(16 22 20 / 32%);
-  --input: rgb(16 22 20 / 45%);
-  --ring: #006f60;
-  --brand-soft: #b8b0d8;
-  --brand-strong: #006f60;
 }
 
-.dark {
-  --background: #101614;
-  --foreground: #f2eadb;
-  --card: #18201c;
-  --card-foreground: #f2eadb;
-  --popover: #18201c;
-  --popover-foreground: #f2eadb;
-  --primary: #4fd1b5;
-  --primary-foreground: #101614;
-  --secondary: #253029;
-  --secondary-foreground: #f2eadb;
-  --muted: #253029;
-  --muted-foreground: #b9b2a5;
-  --accent: #3d3850;
-  --accent-foreground: #f2eadb;
-  --destructive: #ff7456;
-  --border: rgb(242 234 219 / 28%);
-  --input: rgb(242 234 219 / 38%);
-  --ring: #4fd1b5;
-  --brand-soft: #3d3850;
-  --brand-strong: #4fd1b5;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-@utility site-container {
-  @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1rem;
+  -webkit-text-size-adjust: 100%;
 }
 
-@utility eyebrow {
-  @apply font-mono text-[0.7rem] font-semibold tracking-[0.2em] uppercase;
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
 
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 6rem;
-  }
+p,
+dl,
+dd,
+ul,
+ol {
+  margin: 0;
+}
 
-  body {
-    @apply bg-background text-foreground antialiased;
-    font-feature-settings: 'ss01', 'cv11';
-  }
+a {
+  color: inherit;
+}
 
-  h1,
-  h2 {
-    font-family: var(--font-display);
-    text-wrap: balance;
-  }
+button,
+input {
+  font: inherit;
+}
 
-  a,
-  button {
-    -webkit-tap-highlight-color: transparent;
-  }
+[hidden] {
+  display: none !important;
+}
 
-  ::selection {
-    background: var(--brand-soft);
-    color: var(--foreground);
-  }
+::selection {
+  background: var(--mist);
+  color: var(--ink);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -133,7 +101,6 @@
   *,
   *::before,
   *::after {
-    scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

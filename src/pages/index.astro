@@ -1,178 +1,312 @@
 ---
 import MainLayout from '@/layouts/main.astro';
-import SectionHeading from '@/components/SectionHeading.astro';
 import Icon from '@/components/Icon.astro';
-import { getAwesomeList } from '@/lib/list';
+import { getAwesomeList, type ListEntry, type ListSection } from '@/lib/list';
 import { siteConfig } from '@/config/site';
 
 const list = getAwesomeList();
-const featuredIds = [2, 5, 7, 8, 9, 10];
-const featuredSections = list.contentSections.filter((section) => featuredIds.includes(section.id));
-const featuredEntries = featuredIds.flatMap((id) => {
-  const section = list.contentSections.find((item) => item.id === id);
-  const entry = section?.entries[0];
-  return section && entry ? [{ section, entry }] : [];
-});
-const stats = [
-  { value: list.contentSections.length, label: '资源分类', suffix: '类' },
-  { value: list.totalResources, label: '资料条目', suffix: '条' },
-  { value: list.totalDomains, label: '来源站点', suffix: '个' },
-  { value: list.totalLinks, label: '关联链接', suffix: '条' },
-];
+const sections = list.contentSections;
+const contribution = list.contribution;
+
+function countEntry(entry: ListEntry): number {
+  return 1 + entry.children.reduce((total, child) => total + countEntry(child), 0);
+}
+
+function searchText(section: ListSection, entry: ListEntry) {
+  const parts: Array<string | undefined> = [
+    entry.title,
+    entry.descriptionText,
+    entry.source,
+    entry.host,
+    entry.date,
+    section.titleZh,
+    section.titleEn,
+  ];
+  const walk = (item: ListEntry) => {
+    for (const child of item.children) {
+      parts.push(child.title, child.descriptionText, child.source, child.host);
+      walk(child);
+    }
+  };
+  walk(entry);
+  return parts.filter(Boolean).join(' ').toLocaleLowerCase('zh-CN');
+}
 ---
 
 <MainLayout
-  title={`${siteConfig.name} — 平台工程资源列表`}
+  title={`${siteConfig.name} · 平台工程资源列表`}
   description={siteConfig.description}
 >
-  <main class="pe-brand">
-    <section class="pe-cover pe-home-cover awesome-home-cover" aria-labelledby="home-title">
+  <div class="pe-brand sw-page">
+    <header class="sw-topbar">
+      <div class="sw-container sw-topbar-inner">
+        <a href="#top" class="sw-brand" aria-label={`${siteConfig.name} 顶部`}>
+          <img src="/favicon.png" alt="" width="24" height="24" />
+          <span class="sw-brand-text">
+            <strong>Awesome Platform Engineering</strong>
+            <small>Platform Engineering List</small>
+          </span>
+        </a>
+        <nav class="sw-topnav" aria-label="快捷链接">
+          <a href="#resources">资源列表</a>
+          <a href="#contribute">贡献指南</a>
+          <a href={siteConfig.github} target="_blank" rel="noopener noreferrer">GitHub <Icon name="arrow-up-right" class="size-3" /></a>
+          <a href={siteConfig.newIssue} target="_blank" rel="noopener noreferrer" class="sw-btn sw-btn-primary">提交资源 <Icon name="arrow-up-right" class="size-3" /></a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="sw-hero" id="top" aria-labelledby="page-title">
       <div class="pe-cover-grid" aria-hidden="true"></div>
-      <header class="pe-cover-meta">
-        <span>Awesome Platform Engineering / Vol. 01</span>
-        <span>Open List · Community Curated</span>
-      </header>
-      <div class="pe-cover-title">
-        <p class="pe-kicker">An awesome list of Platform Engineering</p>
-        <h1 id="home-title">
-          <span>平台</span>
-          <span class="pe-outline">工程</span>
-        </h1>
-        <div class="pe-sticker" aria-hidden="true">
-          <span>Awesome</span>
-          <strong>List!</strong>
-          <span>Curated in the open</span>
+      <div class="sw-container sw-hero-inner">
+        <div class="pe-cover-meta sw-hero-meta">
+          <span>Awesome Platform Engineering / Vol. 01</span>
+          <span>Open List · README Driven</span>
         </div>
-        <div class="pe-star" aria-hidden="true"></div>
-      </div>
-      <div class="pe-cover-bottom">
-        <p class="pe-manifesto">一份列表，<br />连接平台工程的每一次实践。</p>
-        <div class="pe-cover-intro">
-          <p>汇集概念、规范、解决方案、项目、社区、书籍、博客与中英文文章，把值得被看见的平台工程资源整理成一份开放、可检索、可持续更新的列表。</p>
-          <div class="awesome-cover-actions">
-            <a href="/resources">浏览全部资源 <Icon name="arrow-right" class="size-4" /></a>
-            <a href="/contribute">在 GitHub 参与共建 <Icon name="arrow-up-right" class="size-4" /></a>
+        <div class="sw-hero-copy">
+          <p class="pe-kicker">An awesome list of Platform Engineering</p>
+          <h1 id="page-title">
+            <span>Awesome</span>
+            <span class="sw-outline">平台工程</span>
+          </h1>
+          <div class="pe-sticker sw-sticker" aria-hidden="true">
+            <span>Awesome</span>
+            <strong>List!</strong>
+          </div>
+          <p class="sw-hero-lead">
+            汇集概念、规范、解决方案、项目、社区、书籍、博客与中英文文章，把值得被看见的平台工程资源整理成一份开放、可检索、可持续更新的列表。
+          </p>
+        </div>
+        <div class="sw-hero-aside">
+          <p>以仓库 README.md 为唯一内容源自动同步，沿用 PECommunity Platform Editorial 设计系统，可直接作为独立页面或 iframe 嵌入使用。</p>
+          <dl class="sw-stats" aria-label="列表统计">
+            <div>
+              <dt>资源分类</dt>
+              <dd>{sections.length}</dd>
+            </div>
+            <div>
+              <dt>资料条目</dt>
+              <dd>{list.totalResources}</dd>
+            </div>
+            <div>
+              <dt>来源站点</dt>
+              <dd>{list.totalDomains}</dd>
+            </div>
+          </dl>
+          <div class="sw-hero-actions">
+            <a href="#resources" class="sw-btn sw-btn-primary">浏览资源 <Icon name="arrow-down" class="size-3" /></a>
+            <a href={siteConfig.github} target="_blank" rel="noopener noreferrer" class="sw-btn sw-btn-dark"><Icon name="github" class="size-3" /> GitHub 仓库</a>
           </div>
         </div>
       </div>
     </section>
 
-    <div class="pe-stats">
-      <div class="grid grid-cols-2 divide-x divide-y border-y sm:grid-cols-4 sm:divide-y-0">
-        {stats.map((stat) => (
-          <div class="px-5 py-7 sm:px-8 sm:py-9">
-            <div class="flex items-baseline gap-1.5">
-              <strong class="font-mono text-3xl font-light tracking-[-0.06em] sm:text-4xl">{stat.value}</strong>
-              <span class="text-xs text-muted-foreground">{stat.suffix}</span>
-            </div>
-            <p class="mt-2 text-xs text-muted-foreground">{stat.label}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-
-    <section class="pe-section pe-paper" aria-labelledby="directory-title">
-      <div class="pe-section-label"><span>01</span> Directory</div>
-      <SectionHeading
-        eyebrow="Awesome PE / Categories"
-        title="按主题，找到你需要的平台工程资源。"
-        description="从基础概念到落地项目，从社区活动到中英文实践文章。每个分类都保留原始资源链接与说明，并支持全文检索。"
-        href="/categories"
-        linkLabel="查看全部分类"
-      />
-      <div class="pe-home-issues awesome-home-issues">
-        {list.contentSections.map((section) => (
-          <a href={section.href}>
-            <span>{section.number} / {section.titleEn}</span>
-            <strong>{section.titleZh || section.titleEn}</strong>
-            <span class="mt-3 font-mono text-xs normal-case tracking-normal text-muted-foreground">{section.resourceCount} 条资源</span>
-            <Icon name="arrow-up-right" class="size-5" />
-          </a>
-        ))}
-        <a href="/contribute">
-          <span>11 / Contribute</span>
-          <strong>贡献指南</strong>
-          <span class="mt-3 font-mono text-xs normal-case tracking-normal text-muted-foreground">一起完善这份列表</span>
-          <Icon name="arrow-up-right" class="size-5" />
-        </a>
-        <a href="/about">
-          <span>12 / About</span>
-          <strong>关于本站</strong>
-          <span class="mt-3 font-mono text-xs normal-case tracking-normal text-muted-foreground">设计与数据来源</span>
-          <Icon name="arrow-up-right" class="size-5" />
-        </a>
-      </div>
-    </section>
-
-    <section class="pe-section pe-home-journal" aria-labelledby="featured-title">
-      <div class="pe-section-label"><span>02</span> Selected resources</div>
-      <div class="pe-home-journal-head">
-        <div>
-          <p class="pe-kicker">Editor’s picks / 编辑精选</p>
-          <h2 id="featured-title">从项目实践，<br /><span>到一线经验。</span></h2>
+    <main id="resources" class="sw-container sw-main">
+      <section class="sw-controls" aria-label="筛选资源">
+        <div class="sw-controls-row">
+          <label class="sw-search">
+            <span class="sr-only">搜索资源</span>
+            <Icon name="search" />
+            <input
+              id="resource-search"
+              type="search"
+              placeholder="搜索名称、描述、站点或分类…"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </label>
+          <p id="resource-count" class="sw-count" aria-live="polite">{list.totalResources} 条资源</p>
         </div>
-        <div>
-          <p>每个主题抽取一条代表性资源：先看工具与项目，再读来自团队与社区的长期输出。</p>
-          <a href="/resources" class="pe-text-link">检索全部资源 <Icon name="arrow-right" class="size-4" /></a>
+        <div class="sw-filters" role="group" aria-label="按分类筛选">
+          <button type="button" class="sw-chip" data-filter="all" aria-pressed="true">全部 <span>{list.totalResources}</span></button>
+          {sections.filter((section) => section.entries.length > 0).map((section) => (
+            <button type="button" class="sw-chip" data-filter={section.slug} aria-pressed="false">
+              {section.titleZh || section.titleEn} <span>{section.resourceCount}</span>
+            </button>
+          ))}
         </div>
+      </section>
+
+      <div id="resource-empty" class="sw-empty" hidden>
+        <p>没有找到匹配的资源，试试更短的关键词或清除筛选条件。</p>
+        <button id="resource-reset" type="button" class="sw-reset">清除筛选</button>
       </div>
-      <div class="awesome-entry-grid is-three">
-        {featuredEntries.map(({ section, entry }, index) => (
-          <article class="awesome-entry-card">
-            <div class="awesome-entry-meta">
-              <span>{section.number} / {section.titleZh}</span>
-              <span>{String(index + 1).padStart(2, '0')}</span>
+
+      <div id="resource-sections" data-total={list.totalResources}>
+        {sections.map((section) => (
+          <section
+            class="sw-section"
+            id={`section-${section.slug}`}
+            data-category-section
+            data-category={section.slug}
+            data-total={section.resourceCount}
+            style={`--sw-accent:${section.accent}`}
+            aria-labelledby={`section-title-${section.slug}`}
+          >
+            <header class="sw-section-head">
+              <div class="sw-section-title">
+                <span class="sw-num">{section.number}</span>
+                <h2 id={`section-title-${section.slug}`}>{section.titleZh || section.titleEn}</h2>
+                <span class="sw-section-en">{section.titleEn}</span>
+              </div>
+              <span class="sw-section-count">{String(section.resourceCount).padStart(2, '0')} 条</span>
+            </header>
+            {section.description && <p class="sw-section-desc">{section.description}</p>}
+            {section.notesHtml && section.notesText && <div class="sw-section-notes sw-prose" set:html={section.notesHtml} />}
+
+            <div class="sw-grid">
+              {section.entries.map((entry, index) => (
+                <article
+                  class="sw-item"
+                  data-resource
+                  data-resource-item
+                  data-count={countEntry(entry)}
+                  data-category={section.slug}
+                  data-children={entry.children.length > 0 ? 'true' : undefined}
+                  data-search={searchText(section, entry)}
+                >
+                  <div class="sw-item-top">
+                    <span class="sw-item-idx">{String(index + 1).padStart(2, '0')}</span>
+                    <span>{entry.date ?? entry.host ?? (entry.href ? '链接' : '社区信息')}</span>
+                  </div>
+                  {entry.source && <span class="sw-item-source">{entry.source}</span>}
+                  <h3 class="sw-item-title">
+                    {entry.href ? (
+                      <a href={entry.href} target="_blank" rel="noopener noreferrer">{entry.title}</a>
+                    ) : (
+                      entry.title
+                    )}
+                  </h3>
+                  {entry.descriptionHtml && <div class="sw-prose sw-item-desc" set:html={entry.descriptionHtml} />}
+                  {entry.children.length > 0 && (
+                    <ul class="sw-children">
+                      {entry.children.map((child) => (
+                        <li data-resource-item>
+                          {child.href ? (
+                            <a href={child.href} target="_blank" rel="noopener noreferrer">{child.title}</a>
+                          ) : (
+                            <span>{child.title}</span>
+                          )}
+                          {child.descriptionHtml && <div class="sw-prose" set:html={child.descriptionHtml} />}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {entry.href && (
+                    <div class="sw-item-foot">
+                      <span>{entry.host ?? '外部链接'}</span>
+                      <a href={entry.href} target="_blank" rel="noopener noreferrer" aria-label={`打开 ${entry.title}`}>打开 <Icon name="arrow-up-right" class="size-3" /></a>
+                    </div>
+                  )}
+                </article>
+              ))}
             </div>
-            <h3 class="awesome-entry-title">
-              {entry.href ? (
-                <a href={entry.href} target="_blank" rel="noopener noreferrer">{entry.title}</a>
-              ) : entry.title}
-            </h3>
-            {entry.descriptionHtml && <div class="awesome-entry-description" set:html={entry.descriptionHtml} />}
-            <div class="awesome-entry-footer">
-              <a href={section.href}>查看分类 <Icon name="arrow-right" class="size-3.5" /></a>
-              {entry.host && <span>{entry.host}</span>}
-            </div>
-          </article>
+          </section>
         ))}
       </div>
-      <p class="mt-8 font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
-        收录 {featuredSections.length} 个代表分类 · 持续从 README 自动同步
-      </p>
-    </section>
+    </main>
 
-    <section class="pe-section pe-paper" aria-labelledby="tools-title">
-      <div class="pe-section-label"><span>03</span> Explore & contribute</div>
-      <SectionHeading
-        eyebrow="Open by design"
-        title="从理解分类，到参与共建。"
-        description="网站以仓库 README.md 为唯一内容源，构建时自动解析所有分类、条目与说明。发现遗漏或新的资源，直接提交 Issue 或 PR。"
-      />
-      <div class="pe-tool-grid">
-        <a href="/resources" class="pe-tool-knowledge">
-          <Icon name="network" class="size-8" />
-          <span class="pe-tool-index">All resources / {list.totalResources} entries</span>
-          <h3>资源<br />检索目录</h3>
-          <p>按关键词与分类筛选全部资源，快速定位工具、文章、社区与书籍。</p>
-          <span class="pe-text-link">打开资源目录 <Icon name="arrow-right" class="size-4" /></span>
-        </a>
-        <a href="/contribute" class="pe-tool-pemm">
-          <span class="pe-tool-index">Contribute / Issue &amp; PR</span>
-          <h3>参与<br />列表共建</h3>
-          <p>提交新内容、修正描述或完善网站，让这份列表持续生长。</p>
-          <span class="pe-text-link">查看贡献指南 <Icon name="arrow-up-right" class="size-4" /></span>
-        </a>
+    <section id="contribute" class="sw-contribute" aria-labelledby="contribute-title">
+      <div class="sw-container sw-contribute-inner">
+        <div class="sw-contribute-copy">
+          <p class="pe-kicker">Contribute</p>
+          <h2 id="contribute-title">发现值得分享的资源，就把它加进列表。</h2>
+          <p>
+            网站以仓库 README.md 为唯一内容源，更新后构建时自动同步。欢迎通过 Issue 或 PR 提交新内容、修正描述或改进页面。
+            {contribution?.notesText && ` ${contribution.notesText}`}
+          </p>
+        </div>
+        <div class="sw-contribute-actions">
+          <a href={siteConfig.newIssue} target="_blank" rel="noopener noreferrer" class="sw-btn sw-btn-primary">提交新内容 Issue <Icon name="arrow-up-right" class="size-3" /></a>
+          <a href={siteConfig.readme} target="_blank" rel="noopener noreferrer" class="sw-btn sw-btn-dark">查看 README</a>
+          <a href={siteConfig.github} target="_blank" rel="noopener noreferrer" class="sw-btn sw-btn-dark"><Icon name="github" class="size-3" /> GitHub</a>
+        </div>
       </div>
     </section>
 
-    <section class="pe-about-join">
-      <p class="pe-kicker">Curated in the open</p>
-      <h2>发现值得分享的资源，<br />就把它加进列表。</h2>
-      <div>
-        <a href={siteConfig.newIssue} target="_blank" rel="noopener noreferrer">提交新内容 Issue <Icon name="arrow-up-right" class="size-4" /></a>
-        <a href={siteConfig.github} target="_blank" rel="noopener noreferrer"><Icon name="github" class="size-4" /> GitHub 仓库</a>
-        <a href="/contribute">阅读贡献指南</a>
+    <footer class="sw-footer">
+      <div class="sw-container sw-footer-inner">
+        <p>
+          <strong>Awesome Platform Engineering</strong> · 沿用
+          <a href={siteConfig.peCommunityBrand} target="_blank" rel="noopener noreferrer">PECommunity Platform Editorial</a>
+          设计系统 · 内容由社区共同维护
+        </p>
+        <nav class="sw-footer-links" aria-label="页脚链接">
+          <a href={siteConfig.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href={siteConfig.readme} target="_blank" rel="noopener noreferrer">README</a>
+          <a href={siteConfig.githubIssues} target="_blank" rel="noopener noreferrer">Issues</a>
+          <a href={siteConfig.peCommunity} target="_blank" rel="noopener noreferrer">PECommunity</a>
+        </nav>
       </div>
-    </section>
-  </main>
+    </footer>
+  </div>
 </MainLayout>
+
+<script>
+  const searchInput = document.getElementById('resource-search') as HTMLInputElement | null;
+  const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-resource]'));
+  const sectionNodes = Array.from(document.querySelectorAll<HTMLElement>('[data-category-section]'));
+  const countLabel = document.getElementById('resource-count');
+  const emptyState = document.getElementById('resource-empty');
+  const totalResources = document.getElementById('resource-sections')?.dataset.total ?? String(cards.length);
+  const resetButton = document.getElementById('resource-reset');
+
+  let activeFilter = 'all';
+
+  function applyFilters() {
+    const query = (searchInput?.value ?? '').trim().toLocaleLowerCase('zh-CN');
+    let visibleTotal = 0;
+
+    for (const card of cards) {
+      const sectionMatch = activeFilter === 'all' || card.dataset.category === activeFilter;
+      const queryMatch = !query || (card.dataset.search ?? '').includes(query);
+      const show = sectionMatch && queryMatch;
+      card.hidden = !show;
+      if (show) visibleTotal += Number(card.dataset.count ?? '1');
+    }
+
+    for (const sectionNode of sectionNodes) {
+      const visibleInSection = Array.from(sectionNode.querySelectorAll<HTMLElement>('[data-resource]:not([hidden])')).reduce((total, card) => total + Number(card.dataset.count ?? '1'), 0);
+      sectionNode.hidden = visibleInSection === 0;
+      const label = sectionNode.querySelector<HTMLElement>('.sw-section-count');
+      const total = sectionNode.dataset.total ?? '0';
+      if (label) {
+        label.textContent = query || activeFilter !== 'all'
+          ? `${String(visibleInSection).padStart(2, '0')} / ${total.padStart(2, '0')} 条`
+          : `${total.padStart(2, '0')} 条`;
+      }
+    }
+
+    if (countLabel) {
+      countLabel.textContent = query || activeFilter !== 'all'
+        ? `${String(visibleTotal).padStart(3, '0')} / ${totalResources} 条资源`
+        : `${totalResources} 条资源`;
+    }
+    if (emptyState) emptyState.hidden = visibleTotal !== 0;
+  }
+
+  for (const button of filterButtons) {
+    button.addEventListener('click', () => {
+      activeFilter = button.dataset.filter ?? 'all';
+      for (const item of filterButtons) {
+        item.setAttribute('aria-pressed', String(item === button));
+      }
+      applyFilters();
+    });
+  }
+
+  searchInput?.addEventListener('input', applyFilters);
+
+  resetButton?.addEventListener('click', () => {
+    activeFilter = 'all';
+    if (searchInput) searchInput.value = '';
+    for (const item of filterButtons) {
+      item.setAttribute('aria-pressed', String(item.dataset.filter === 'all'));
+    }
+    applyFilters();
+    searchInput?.focus();
+  });
+
+  applyFilters();
+</script>

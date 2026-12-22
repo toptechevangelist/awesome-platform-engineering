@@ -5,18 +5,12 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
-  type?: 'website' | 'article';
-  keywords?: string[];
-  noindex?: boolean;
 }
 
 const {
-  title = `${siteConfig.name} — ${siteConfig.description.split('：')[0]}`,
+  title = `${siteConfig.name} · 平台工程资源列表`,
   description = siteConfig.description,
   image = siteConfig.defaultOgImage,
-  type = 'website',
-  keywords = siteConfig.keywords,
-  noindex = false,
 } = Astro.props;
 
 const canonical = absoluteUrl(Astro.url.pathname);
@@ -25,9 +19,9 @@ const socialImage = absoluteUrl(image);
 
 <title>{title}</title>
 <meta name="description" content={description} />
-<meta name="keywords" content={keywords.join(',')} />
+<meta name="keywords" content={siteConfig.keywords.join(',')} />
 <meta name="generator" content={Astro.generator} />
-{noindex && <meta name="robots" content="noindex,nofollow" />}
+<meta name="color-scheme" content="light" />
 <link rel="canonical" href={canonical} />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" type="image/png" href="/favicon.png" />
@@ -37,11 +31,9 @@ const socialImage = absoluteUrl(image);
 <meta property="og:locale" content="zh_CN" />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:type" content={type} />
+<meta property="og:type" content="website" />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={socialImage} />
-<meta property="og:image:secure_url" content={socialImage} />
-<meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content={`${siteConfig.name} 社交分享卡片`} />
@@ -51,13 +43,4 @@ const socialImage = absoluteUrl(image);
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={socialImage} />
 <meta name="twitter:image:alt" content={`${siteConfig.name} 社交分享卡片`} />
-
-<script is:inline>
-  (() => {
-    const saved = localStorage.getItem('theme');
-    const dark = saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    document.documentElement.classList.toggle('dark', dark);
-    document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
-  })();
-</script>
 <slot />

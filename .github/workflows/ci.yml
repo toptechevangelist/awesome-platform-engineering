@@ -28,5 +28,8 @@ jobs:
       - name: Type and Astro check
         run: pnpm check
 
-      - name: Build static site
+      - name: Build single-page static site
         run: pnpm build
+
+      - name: Verify single-page build
+        run: pnpm verify

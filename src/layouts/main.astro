@@ -1,17 +1,11 @@
 ---
 import '@/styles/global.css';
-import SiteNav from '@/components/SiteNav.astro';
-import SiteFooter from '@/components/SiteFooter.astro';
-import BackToTop from '@/components/BackToTop.astro';
 import Seo from '@/components/Seo.astro';
 
 interface Props {
   title?: string;
   description?: string;
   image?: string;
-  type?: 'website' | 'article';
-  keywords?: string[];
-  noindex?: boolean;
 }
 
 const seoProps = Astro.props;
@@ -26,12 +20,7 @@ const seoProps = Astro.props;
       <slot name="head" />
     </Seo>
   </head>
-  <body class="flex min-h-screen flex-col">
-    <SiteNav />
-    <div class="flex-1">
-      <slot />
-    </div>
-    <SiteFooter />
-    <BackToTop />
+  <body>
+    <slot />
   </body>
 </html>

@@ -32,7 +32,6 @@ export interface ListSection {
   notesText: string;
   entries: ListEntry[];
   resourceCount: number;
-  href: string;
 }
 
 export interface AwesomeListData {
@@ -566,7 +565,6 @@ export function getAwesomeList(): AwesomeListData {
       notesText,
       entries,
       resourceCount: countEntries(entries),
-      href: `/categories/${meta.slug}`,
     };
   });
 
@@ -601,31 +599,4 @@ export function getAwesomeList(): AwesomeListData {
   };
 
   return cachedData;
-}
-
-export interface ResourceItem {
-  section: ListSection;
-  entry: ListEntry;
-  parentTitle?: string;
-}
-
-export function getAllResources(): ResourceItem[] {
-  const data = getAwesomeList();
-  const resources: ResourceItem[] = [];
-
-  for (const section of data.contentSections) {
-    const walk = (entries: ListEntry[], parentTitle?: string) => {
-      for (const entry of entries) {
-        resources.push({ section, entry, parentTitle });
-        if (entry.children.length > 0) walk(entry.children, entry.title);
-      }
-    };
-    walk(section.entries);
-  }
-
-  return resources;
-}
-
-export function getSectionBySlug(slug: string) {
-  return getAwesomeList().sections.find((section) => section.slug === slug);
 }

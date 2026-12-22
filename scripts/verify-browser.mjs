@@ -198,22 +198,102 @@ try {
   check('resource title >= 16px and description >= 13.5px', typography.title.fs >= 16 && typography.desc.fs >= 13.5 && typography.desc.ratio >= 1.55, JSON.stringify({ title: typography.title, desc: typography.desc }));
   check('no non-decorative text below 11px', typography.minFont >= 11, String(typography.minFont));
 
-  const flow = await evaluate(`(() => {
-    let maxGap = 0; let overlaps = 0; let rows = 0;
+  const masonry = await evaluate(`(() => {
+    const baseList = document.querySelector('.sw-list');
+    const baseStyle = getComputedStyle(baseList);
+    let maxGap = 0;
+    let minGap = Infinity;
+    let overlaps = 0;
+    let orderMonotonic = true;
+    let sectionsWithGaps = 0;
+    const heights = [];
+    const sections = [];
     for (const list of document.querySelectorAll('.sw-list')) {
+      const style = getComputedStyle(list);
       const items = [...list.querySelectorAll(':scope > .sw-item')];
-      rows += items.length;
-      for (let i = 1; i < items.length; i++) {
-        const prev = items[i - 1].getBoundingClientRect();
-        const cur = items[i].getBoundingClientRect();
-        maxGap = Math.max(maxGap, Math.abs(cur.top - prev.bottom));
-        if (cur.top < prev.bottom - 1) overlaps += 1;
+      const rects = items.map((el) => el.getBoundingClientRect()).filter((rect) => rect.width > 0);
+      if (rects.length === 0) continue;
+      const lefts = [...new Set(rects.map((rect) => Math.round(rect.left)))].sort((a, b) => a - b);
+      const byColumn = new Map();
+      let prevLeft = -Infinity;
+      for (const rect of rects) {
+        const key = Math.round(rect.left);
+        if (!byColumn.has(key)) byColumn.set(key, []);
+        byColumn.get(key).push(rect);
+        if (rect.left < prevLeft - 2) orderMonotonic = false;
+        prevLeft = rect.left;
+        heights.push(Math.round(rect.height));
       }
+      const gap = parseFloat(style.columnGap);
+      const columnGapOk = lefts.length <= 1 || lefts.slice(1).every((left, i) => {
+        const prevCol = byColumn.get(lefts[i]);
+        const width = prevCol?.[0]?.width ?? 0;
+        return Math.abs((left - lefts[i] - width) - gap) <= 2;
+      });
+      const verticalGaps = [];
+      for (const arr of byColumn.values()) {
+        arr.sort((a, b) => a.top - b.top);
+        for (let i = 1; i < arr.length; i++) {
+          const g = arr[i].top - arr[i - 1].bottom;
+          verticalGaps.push(g);
+          maxGap = Math.max(maxGap, Math.abs(g));
+          minGap = Math.min(minGap, Math.abs(g));
+          if (g < -1) overlaps += 1;
+        }
+      }
+      if (verticalGaps.length > 0) sectionsWithGaps += 1;
+      for (let i = 0; i < rects.length; i++) {
+        for (let j = i + 1; j < rects.length; j++) {
+          const a = rects[i]; const b = rects[j];
+          const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+          const oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+          if (ox > 1 && oy > 1) overlaps += 1;
+        }
+      }
+      sections.push({ id: list.closest('.sw-section')?.id, columnCount: style.columnCount, actualColumns: lefts.length, cards: rects.length, columnGapOk });
     }
-    const listStyle = getComputedStyle(document.querySelector('.sw-list'));
-    return { maxGap, overlaps, rows, display: listStyle.display, dir: listStyle.flexDirection, legacyGrid: !!document.querySelector('.sw-grid') };
+    return {
+      baseColumnCount: baseStyle.columnCount,
+      baseDisplay: baseStyle.display,
+      baseGap: parseFloat(baseStyle.columnGap),
+      maxGap: Math.round(maxGap * 100) / 100,
+      minGap: minGap === Infinity ? null : Math.round(minGap * 100) / 100,
+      overlaps, orderMonotonic, sectionsWithGaps,
+      distinctHeights: new Set(heights).size,
+      specSection: sections.find((s) => s.id === 'section-specification-solution-project'),
+      allColumnGapsOk: sections.every((s) => s.columnGapOk),
+      allThreeColumn: sections.filter((s) => s.cards >= 6).every((s) => s.actualColumns === 3),
+    };
   })()`);
-  check('flowing single-column rows without uneven card-height gaps', flow.display === 'flex' && flow.dir === 'column' && flow.rows === 172 && flow.maxGap <= 1 && flow.overlaps === 0 && !flow.legacyGrid, JSON.stringify(flow));
+  check('multi-column masonry card wall at desktop (3 columns, natural heights)', masonry.baseDisplay === 'block' && masonry.baseColumnCount === '3' && masonry.baseGap === 12 && masonry.specSection?.actualColumns === 3 && masonry.allThreeColumn && masonry.distinctHeights > 5, JSON.stringify(masonry));
+  check('uniform 12px card gaps, no overlaps, DOM order = visual column order', masonry.sectionsWithGaps >= 8 && masonry.maxGap <= 13 && masonry.minGap >= 11 && masonry.allColumnGapsOk && masonry.overlaps === 0 && masonry.orderMonotonic, JSON.stringify({ maxGap: masonry.maxGap, minGap: masonry.minGap, overlaps: masonry.overlaps, orderMonotonic: masonry.orderMonotonic, columnGapsOk: masonry.allColumnGapsOk }));
+
+  for (const scenario of [
+    { width: 768, height: 900, mobile: false, expected: '2' },
+    { width: 1024, height: 768, mobile: false, expected: '2' },
+    { width: 390, height: 844, mobile: true, expected: '1' },
+    { width: 320, height: 720, mobile: true, expected: '1' },
+  ]) {
+    await setViewport(scenario.width, scenario.height, scenario.mobile);
+    await navigate(`${serverUrl}/`);
+    const result = await evaluate(`(() => {
+      const base = getComputedStyle(document.querySelector('.sw-list'));
+      const list = document.querySelector('#section-specification-solution-project .sw-list');
+      const rows = [...list.querySelectorAll(':scope > .sw-item')].map((el) => el.getBoundingClientRect()).filter((r) => r.width > 0);
+      const lefts = [...new Set(rows.map((r) => Math.round(r.left)))];
+      const byCol = new Map();
+      let maxGap = 0; let overlaps = 0;
+      for (const r of rows) { const k = Math.round(r.left); if (!byCol.has(k)) byCol.set(k, []); byCol.get(k).push(r); }
+      for (const arr of byCol.values()) {
+        arr.sort((a, b) => a.top - b.top);
+        for (let i = 1; i < arr.length; i++) { const g = arr[i].top - arr[i - 1].bottom; maxGap = Math.max(maxGap, Math.abs(g)); if (g < -1) overlaps++; }
+      }
+      return { columnCount: base.columnCount, actualColumns: lefts.length, maxGap: Math.round(maxGap * 100) / 100, overlaps, sw: document.documentElement.scrollWidth, w: window.innerWidth };
+    })()`);
+    check(`masonry ${scenario.width}px uses ${scenario.expected} column(s) without gaps/overflow`, result.columnCount === scenario.expected && String(result.actualColumns) === scenario.expected && result.maxGap <= 13 && result.overlaps === 0 && result.sw <= result.w + 1, JSON.stringify(result));
+  }
+  await setViewport(1440, 900);
+  await navigate(`${serverUrl}/`);
 
   const targetIssues = await evaluate(`(() => {
     const issues = [];
@@ -353,11 +433,30 @@ try {
     const doc = frame.contentDocument;
     const win = frame.contentWindow;
     const rect = frame.getBoundingClientRect();
-    let maxGap = 0;
+    const base = getComputedStyle(doc.querySelector('.sw-list'));
+    let maxGap = 0; let overlaps = 0; let orderMonotonic = true; const columnCounts = [];
     for (const list of doc.querySelectorAll('.sw-list')) {
-      const rows = [...list.querySelectorAll(':scope > .sw-item')];
-      for (let i = 1; i < rows.length; i++) {
-        maxGap = Math.max(maxGap, Math.abs(rows[i].getBoundingClientRect().top - rows[i - 1].getBoundingClientRect().bottom));
+      const items = [...list.querySelectorAll(':scope > .sw-item')].map((el) => el.getBoundingClientRect()).filter((r) => r.width > 0);
+      const lefts = [...new Set(items.map((r) => Math.round(r.left)))].sort((a, b) => a - b);
+      if (items.length >= 6) columnCounts.push(lefts.length);
+      const byCol = new Map();
+      let prevLeft = -Infinity;
+      for (const r of items) {
+        const k = Math.round(r.left);
+        if (!byCol.has(k)) byCol.set(k, []);
+        byCol.get(k).push(r);
+        if (r.left < prevLeft - 2) orderMonotonic = false;
+        prevLeft = r.left;
+      }
+      for (const arr of byCol.values()) {
+        arr.sort((a, b) => a.top - b.top);
+        for (let i = 1; i < arr.length; i++) { const g = arr[i].top - arr[i - 1].bottom; maxGap = Math.max(maxGap, Math.abs(g)); if (g < -1) overlaps++; }
+      }
+      for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
+        const a = items[i]; const b = items[j];
+        const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+        const oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+        if (ox > 1 && oy > 1) overlaps++;
       }
     }
     const search = doc.getElementById('resource-search').getBoundingClientRect();
@@ -369,10 +468,12 @@ try {
       cards: doc.querySelectorAll('[data-resource]').length,
       count: doc.getElementById('resource-count').textContent.trim(),
       searchTop: Math.round(search.top), searchVisible: search.top < win.innerHeight,
-      maxGap: Math.round(maxGap * 100) / 100,
+      columnCount: base.columnCount, columnCounts: [...new Set(columnCounts)],
+      maxGap: Math.round(maxGap * 100) / 100, overlaps, orderMonotonic,
     };
   }))()`);
-  check('iframe embeds: all resources, no overflow, flowing rows, titles present', frames.length === 3 && frames.every((f) => f.cards === 172 && f.count.includes('183') && !f.horizontalOverflow && f.maxGap <= 1 && f.title), JSON.stringify(frames.map((f) => ({ w: f.w, h: f.h, sw: f.scrollW, iw: f.innerW, gap: f.maxGap }))));
+  check('iframe embeds: all resources, no overflow, masonry columns, titles present', frames.length === 3 && frames.every((f) => f.cards === 172 && f.count.includes('183') && !f.horizontalOverflow && f.maxGap <= 13 && f.overlaps === 0 && f.orderMonotonic && f.title), JSON.stringify(frames.map((f) => ({ w: f.w, h: f.h, sw: f.scrollW, iw: f.innerW, cols: f.columnCounts, gap: f.maxGap }))));
+  check('iframe masonry adapts columns (760/1000 -> 2, 340 -> 1)', frames[0].columnCount === '2' && frames[0].columnCounts.every((c) => c === 2) && frames[1].columnCount === '1' && frames[2].columnCount === '2', JSON.stringify(frames.map((f) => ({ w: f.w, cc: f.columnCount, actual: f.columnCounts }))));
   check('760x420 iframe shows search control', frames[0].searchVisible, JSON.stringify({ searchTop: frames[0].searchTop, innerH: frames[0].innerH }));
   check('low-height 1000x240 iframe shows search control', frames[2].searchVisible, JSON.stringify({ searchTop: frames[2].searchTop, innerH: frames[2].innerH }));
 

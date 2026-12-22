@@ -55,8 +55,8 @@ function walkCss(dir) {
 }
 walkCss(distDir);
 const css = cssFiles.join('\n');
-check('flow list layout applied', /\.sw-item-title/.test(css) && /\.sw-list/.test(css) && /\.sw-item-index/.test(css));
-check('responsive breakpoints present', css.includes('560px') && css.includes('700px') && css.includes('520px') && css.includes('400px'));
+check('masonry card layout styles applied', /\.sw-item/.test(css) && /\.sw-list/.test(css) && /\.sw-item-head/.test(css) && /\.sw-item-index/.test(css));
+check('responsive breakpoints present', css.includes('1100px') && css.includes('620px') && css.includes('560px') && css.includes('700px') && css.includes('520px') && css.includes('400px'));
 check('iframe-safe overflow rules present', /overflow-x:\s*hidden/.test(css) && /overflow-wrap:\s*anywhere/.test(css));
 check('reduced motion support present', css.includes('prefers-reduced-motion'));
 check('readable base font size', /font-size:\.875rem/.test(css));
@@ -68,7 +68,10 @@ check('filter buttons expose pressed state and controls', html.includes('aria-pr
 check('AA contrast tokens present', css.includes('#3f4743') && css.includes('#005f52') && css.includes('#101614') && css.includes('#f2eadb'));
 check('touch targets >= 24px defined', css.includes('min-height:32px') && css.includes('min-height:34px') && css.includes('min-height:40px') && css.includes('min-height:24px'));
 const listRule = css.match(/\.sw-list\{([^}]*)\}/)?.[1] ?? '';
-check('single-column flow rows present', listRule.includes('display:flex') && listRule.includes('flex-direction:column') && html.includes('sw-item-index') && !html.includes('sw-grid'));
+const itemRule = css.match(/\.sw-item\{([^}]*)\}/)?.[1] ?? '';
+check('multi-column masonry card wall present', listRule.includes('column-count:3') && listRule.includes('column-gap:12px') && itemRule.includes('break-inside:avoid') && itemRule.includes('margin:0 0 12px'));
+check('masonry reduces columns responsively', /column-count:2/.test(css) && /column-count:1/.test(css) && !/display:flex[^}]*flex-direction:column[^}]*margin-top:10px/.test(listRule));
+check('card wall replaces single-column rows', html.includes('sw-item-head') && html.includes('sw-item-host') && !html.includes('sw-grid'));
 
 for (const required of ['README.md', 'CODE_OF_CONDUCT.md', 'LICENSE', '.github/ISSUE_TEMPLATE/new-content-request.md']) {
   check(`preserved: ${required}`, fs.existsSync(path.resolve(process.cwd(), required)));

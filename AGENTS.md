@@ -10,7 +10,7 @@
   - `src/lib/list.ts`：构建时解析 `README.md` 的章节、条目、嵌套子项与链接。
   - `src/config/site.ts`：站点元信息与外部链接配置。
   - `src/styles/global.css`、`src/styles/editorial.css`：沿用 PECommunity 新网站 Platform Editorial 设计系统（颜色、字体、版式 tokens）。
-  - `src/styles/awesome.css`：单页流式资源索引、可访问排版与 iframe 友好的响应式规则。
+  - `src/styles/awesome.css`：纯 CSS 多列瀑布流卡片墙、可访问排版与 iframe 友好的响应式规则。
   - `src/components/`、`src/layouts/`、`src/pages/index.astro`：唯一页面入口与组件。
 - `public/`：静态资源（favicon、社交分享图、robots.txt）。
 - `scripts/verify-build.mjs`：单页构建、内容与可访问性静态校验。
@@ -29,7 +29,8 @@
 - **可读字号**：不要回退到 12px/11.5px 正文。基准正文 `0.875rem`（14px）、行高 1.65；资源标题 16px；资源说明 ≥ 13.5px；元数据与控制项至少 12px；最小辅助文本 11px。全部使用相对字号，支持 200% 文本缩放。
 - **WCAG 2.2 AA 对比度**：正文使用炭黑 `#101614`，次要文字使用 `#3F4743`（在宣纸/卡片上 ≥ 8:1），浅底链接高亮使用深青 `#005F52`（≥ 5.1:1），深底文字使用 `#F2EADB`/`#E6DFD2`；不要把低对比的 `#00A88F`、`#FF5A36`、`#B8B0D8` 用作浅底正文小字。
 - **目标尺寸**：按钮、筛选 chip、搜索框、链接聚焦目标至少 24×24px（实际实现为 30–40px 高）。
-- **流式单列资源行**：资源使用 `.sw-list` + `.sw-item` 单列纵向流式布局，每行自然高度，保持 DOM、视觉与键盘焦点顺序一致。不要改回多列等高 grid/flex 卡片，否则短卡下方会出现大块空白与错位。
+- **多列瀑布流卡片墙**：资源使用 `.sw-list`（CSS multi-column：桌面 3 列、≤1100px 2 列、≤620px 1 列）+ `.sw-item` 卡片；卡片 `break-inside: avoid`、自然高度、统一 `12px` 列间距与行间距，沿列连续紧凑堆叠。不要改回等高 grid/flex 行布局（会产生短卡下方大块空白），也不要改成 JS 绝对定位瀑布流（会破坏无 JS 基线与焦点/视觉顺序）。
+- **瀑布流阅读顺序**：CSS 多列按列优先排布，DOM 顺序、视觉列顺序与键盘 Tab 顺序一致（先第 1 列自上而下，再第 2 列……）；`verify:browser` 会检查各列内的 DOM left 单调递增、卡片无重叠、间距为 12px，以及 1440/1024/768/390/320 与 iframe 中的列数（3/2/2/1/1，iframe 760/1000 → 2、340 → 1）。
 - **语义与键盘**：保留 `lang="zh-CN"`、landmark、单一 `h1`、分区 `h2`、资源 `h3`、跳到资源列表的 skip link、`:focus-visible` 2px 轮廓、筛选按钮 `aria-pressed`、结果计数 `role="status"`/`aria-live="polite"`，以及每资源单一标题链接（不要重复添加“打开”链接增加 tab 停靠）。
 - 装饰性元素（网格、贴纸、编号、图标）保持 `aria-hidden="true"`；外链打开新窗口时保留可见/隐藏提示与 `rel="noopener noreferrer"`。
 
@@ -65,7 +66,7 @@ pnpm dev             # http://localhost:4321
 pnpm check           # astro check（TypeScript / Astro 校验）
 pnpm build           # 构建单页静态站点到 dist/
 pnpm verify          # 单页构建、内容数量、可访问语义、响应式/iframe 规则
-pnpm verify:browser  # 无头 Chrome：axe-core WCAG 2.2 AA、键盘、缩放/重排、流式排版、iframe
+pnpm verify:browser  # 无头 Chrome：axe-core WCAG 2.2 AA、键盘、缩放/重排、瀑布流排版、iframe
 pnpm preview         # 预览构建结果
 ```
 
@@ -88,5 +89,5 @@ iframe 嵌入示例（页面会随视口宽度重排，高度受限时在 iframe
 2. `pnpm build` 成功，`dist/` 中只有一个 HTML 页面 `index.html`。
 3. `pnpm verify` 通过。
 4. `pnpm verify:browser` 通过（axe-core 0 violations；键盘/焦点/目标尺寸、200% 文本缩放、200% 缩放等效 720px、320px 重排、iframe 760×420 / 340×480 / 1000×240、无 JS 基线均通过）。
-5. 如调整样式，手工检查 1440×900、390×844、320px 与真实 iframe 嵌入截图，确认流式资源行没有异常空白、文字清晰可读。
+5. 如调整样式，手工检查 1440×900（3 列）、768px（2 列）、390×844 / 320px（1 列）与真实 iframe 嵌入截图，确认瀑布流卡片自然堆叠、间距统一、无异常空白且文字清晰可读。
 6. 不要自行合并 PR；提交 PR 后关注 CI 与 review 意见并修复失败项。

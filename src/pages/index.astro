@@ -173,45 +173,41 @@ function searchText(section: ListSection, entry: ListEntry) {
                   data-category={section.slug}
                   data-search={searchText(section, entry)}
                 >
-                  <span class="sw-item-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                  <div class="sw-item-body">
-                    {(entry.date || entry.source) && (
-                      <div class="sw-item-meta">
-                        {entry.date && <span>{entry.date}</span>}
-                        {entry.source && <span>{entry.source}</span>}
-                      </div>
-                    )}
-                    <h3 class="sw-item-title">
-                      {entry.href ? (
-                        <a href={entry.href} target="_blank" rel="noopener noreferrer">
-                          {entry.title}<span class="sr-only">（新窗口打开）</span><Icon name="arrow-up-right" class="sw-item-arrow size-3.5" />
-                        </a>
-                      ) : (
-                        entry.title
-                      )}
-                    </h3>
-                    {entry.descriptionHtml && <div class="sw-prose sw-item-desc" set:html={entry.descriptionHtml} />}
-                    {entry.children.length > 0 && (
-                      <ul class="sw-children">
-                        {entry.children.map((child) => (
-                          <li data-resource-item>
-                            {child.href ? (
-                              <a href={child.href} target="_blank" rel="noopener noreferrer">
-                                {child.title}<span class="sr-only">（新窗口打开）</span>
-                              </a>
-                            ) : (
-                              <span>{child.title}</span>
-                            )}
-                            {child.descriptionHtml && <div class="sw-prose" set:html={child.descriptionHtml} />}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
+                  <div class="sw-item-head">
+                    <span class="sw-item-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                    <span class="sw-item-host">{entry.host ?? (entry.href ? '外部链接' : '社区信息')}</span>
                   </div>
-                  {entry.host && (
-                    <div class="sw-item-aside">
-                      <span class="sw-item-host">{entry.host}</span>
+                  {(entry.date || entry.source) && (
+                    <div class="sw-item-meta">
+                      {entry.date && <span>{entry.date}</span>}
+                      {entry.source && <span>{entry.source}</span>}
                     </div>
+                  )}
+                  <h3 class="sw-item-title">
+                    {entry.href ? (
+                      <a href={entry.href} target="_blank" rel="noopener noreferrer">
+                        {entry.title}<span class="sr-only">（新窗口打开）</span><Icon name="arrow-up-right" class="sw-item-arrow size-3.5" />
+                      </a>
+                    ) : (
+                      entry.title
+                    )}
+                  </h3>
+                  {entry.descriptionHtml && <div class="sw-prose sw-item-desc" set:html={entry.descriptionHtml} />}
+                  {entry.children.length > 0 && (
+                    <ul class="sw-children">
+                      {entry.children.map((child) => (
+                        <li data-resource-item>
+                          {child.href ? (
+                            <a href={child.href} target="_blank" rel="noopener noreferrer">
+                              {child.title}<span class="sr-only">（新窗口打开）</span>
+                            </a>
+                          ) : (
+                            <span>{child.title}</span>
+                          )}
+                          {child.descriptionHtml && <div class="sw-prose" set:html={child.descriptionHtml} />}
+                        </li>
+                      ))}
+                    </ul>
                   )}
                 </article>
               ))}

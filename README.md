@@ -67,6 +67,7 @@ Glossary Repos: https://github.com/PECommunity/platform-engineering-glossary
 - Agent Barn https://github.com/aai-labs/agent-barn Open-source (Apache-2.0) control plane for AI agents, deployed with Helm on your own Kubernetes cluster | 开源（Apache-2.0）的 AI 智能体控制平面，通过 Helm 部署在你自己的 Kubernetes 集群上
 - EnvMap https://github.com/ammar-hassoun/envmap Open-source (Apache-2.0) self-hosted DevOps control plane: multi-cluster Kubernetes UI, GitOps values through Git, certificate tracking, a PAM that records SSH, RDP and VNC sessions, and an MCP server for AI clients. Helm or Docker Compose.
 - LogBrew https://logbrew.co Application monitoring and error tracking that links each issue to its logs, trace, and release, with an MCP server so coding agents can read production errors. Generous free tier, no card needed | 应用监控与错误追踪，每个问题都关联日志、链路追踪和发布版本，并提供 MCP 服务器，让编码智能体直接读取线上错误。免费额度充足，无需绑卡
+- PreviewShip https://previewship.com/ Instant static preview hosting for HTML, Markdown, PDF, and pre-built frontend folders (dist/build/out) with a fixed shareable HTTPS URL, version rollback, CLI (npx previewship), VS Code extension, and local stdio MCP server (npx previewship-mcp); includes a 24-hour no-signup guest preview and a free tier | 面向开发者与 AI 编码工作流的静态预览托管平台：上传单个 HTML、Markdown、PDF 或静态构建目录（dist/build/out）即可生成固定可分享的 HTTPS 预览链接并支持版本回滚，提供浏览器免注册 24 小时预览、免费套餐、CLI（npx previewship）、VS Code 扩展与本地 MCP Server（npx previewship-mcp）
 
 ## <span id="3">3. Conf/Event  会议/活动</span>
 - PlatformCon https://platformcon.com 

@@ -1,0 +1,78 @@
+/* Platform Editorial primitives — derived from PECommunity/website (PR #6). */
+
+.pe-brand {
+  --pe-ink: #101614;
+  --pe-paper: #f2eadb;
+  --pe-card: #f7f0e4;
+  --pe-signal: #00a88f;
+  --pe-vermilion: #ff5a36;
+  --pe-mist: #b8b0d8;
+  --pe-serif: 'Noto Serif SC', 'Songti SC', serif;
+  --pe-mono: 'IBM Plex Mono', 'SFMono-Regular', monospace;
+  background: var(--pe-paper);
+  color: var(--pe-ink);
+}
+
+.pe-cover-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.13;
+  background-image:
+    linear-gradient(to right, var(--pe-paper) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--pe-paper) 1px, transparent 1px);
+  background-size: calc(100% / 12) 100%, 100% 42px;
+  pointer-events: none;
+}
+
+.pe-kicker,
+.pe-cover-meta {
+  font-family: var(--pe-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+
+.pe-kicker {
+  color: var(--pe-signal);
+}
+
+.pe-cover-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-top: 1px solid var(--pe-paper);
+  padding-top: 0.45rem;
+}
+
+.pe-sticker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  aspect-ratio: 1;
+  border: 1.5px solid var(--pe-paper);
+  background: var(--pe-vermilion);
+  color: var(--pe-ink);
+  box-shadow: 4px 4px 0 var(--pe-signal);
+  font-family: var(--pe-mono);
+  font-size: 0.5rem;
+  line-height: 1.35;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transform: rotate(8deg);
+}
+
+.pe-sticker strong {
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+}
+
+.pe-star {
+  width: 22px;
+  aspect-ratio: 1;
+  background: var(--pe-mist);
+  clip-path: polygon(50% 0, 62% 36%, 100% 50%, 62% 64%, 50% 100%, 38% 64%, 0 50%, 38% 36%);
+}

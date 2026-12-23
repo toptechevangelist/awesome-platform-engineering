@@ -1,0 +1,26 @@
+---
+import '@/styles/global.css';
+import Seo from '@/components/Seo.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+
+const seoProps = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Seo {...seoProps}>
+      <slot name="head" />
+    </Seo>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

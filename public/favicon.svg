@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#101614"/>
+  <rect x="24" y="24" width="464" height="464" fill="none" stroke="#00A88F" stroke-width="16"/>
+  <rect x="320" y="70" width="124" height="124" fill="#FF5A36" transform="rotate(8 382 132)"/>
+  <text x="228" y="374" text-anchor="middle" font-family="Noto Serif CJK SC, Noto Serif, serif" font-weight="700" font-size="300" fill="#F2EADB">A</text>
+  <rect x="76" y="414" width="190" height="18" fill="#B8B0D8"/>
+</svg>

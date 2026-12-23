@@ -71,6 +71,8 @@ Glossary Repos: https://github.com/PECommunity/platform-engineering-glossary
 - CI Router https://ci-router.com/ Runs GitHub Actions jobs faster and up to 50x cheaper by routing each job to the best of 15+ compute providers. One-line `runs-on` switch; paid plan with included compute credit. | 更快、最高可便宜 50 倍地运行 GitHub Actions：按任务在 15+ 计算提供商中选择最佳 Runner，只需修改一行 `runs-on`
 - Kodema https://github.com/optimiware/kodema API-first, multi-tenant software factory (Apache-2.0, Go) running container pipelines and AI coding agents (Claude Code, OpenCode, Codex, Pi) on rootless Podman 5 or Kubernetes Jobs, with PostgreSQL RLS, NATS JetStream, REST/MCP edges, a model gateway, gitolite-style Git access rules, and human-in-the-loop role inbox approvals.
 - Caprock Teams https://caprock.dev/teams/ A server a company runs in its own network that records what each developer's coding agents did and what they cost per pull request, 30 days free with the team | 公司在自己网络里运行的服务器，记录每位开发者的编码智能体做了什么，以及每个 pull request 的花费，团队可免费试用 30 天
+- crossplane-doctor https://github.com/efekaya-devops/crossplane-doctor CLI and kubectl plugin that finds Crossplane managed resources stuck on creating or deleting, explains why, and unsticks them safely
+- OpenChoreo starter kit https://github.com/efekaya-devops/openchoreo-starter-kit Local OpenChoreo internal developer platform on k3d with a separate production cluster, cross-cluster promotion and an acceptance suite
 
 ## <span id="3">3. Conf/Event  会议/活动</span>
 - PlatformCon https://platformcon.com 

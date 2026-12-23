@@ -75,6 +75,7 @@ Glossary Repos: https://github.com/PECommunity/platform-engineering-glossary
 - crossplane-doctor https://github.com/efekaya-devops/crossplane-doctor CLI and kubectl plugin that finds Crossplane managed resources stuck on creating or deleting, explains why, and unsticks them safely
 - OpenChoreo starter kit https://github.com/efekaya-devops/openchoreo-starter-kit Local OpenChoreo internal developer platform on k3d with a separate production cluster, cross-cluster promotion and an acceptance suite
 - NodeRings https://noderings.com/ Marketplace and SaaS platform for independent hosting providers; deploy and manage VPS from many providers through one API and MCP server. | 面向独立托管服务商的市场与 SaaS 平台：通过统一 API 和 MCP Server，从多家服务商部署并管理 VPS。
+- Olivares AI https://github.com/olivaresai/olivares Open-source (AGPL-3.0) self-hosted Linux server where a team runs Claude Code, Codex, OpenCode and other coding agents from a browser, with approvals, one switch that stops every session, and a signed audit record. | 开源（AGPL-3.0）自托管 Linux 服务器：团队成员通过浏览器运行 Claude Code、Codex、OpenCode 等编码智能体，支持审批、一键停止所有会话，并保留签名审计记录。
 
 ## <span id="3">3. Conf/Event  会议/活动</span>
 - PlatformCon https://platformcon.com 

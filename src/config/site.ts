@@ -4,7 +4,7 @@ export const siteConfig = {
   slogan: 'Curated in the open',
   description:
     'awesome-platform-engineering 单页资源索引：汇集平台工程的概念、规范、解决方案、项目、社区、书籍、博客与中英文文章，沿用 PECommunity Platform Editorial 设计系统。',
-  url: process.env.SITE_URL || 'https://awesome-platform-engineering.pages.dev',
+  url: process.env.SITE_URL || 'https://awesome.pecommunity.cn',
   github: 'https://github.com/toptechevangelist/awesome-platform-engineering',
   githubIssues: 'https://github.com/toptechevangelist/awesome-platform-engineering/issues',
   newIssue: 'https://github.com/toptechevangelist/awesome-platform-engineering/issues/new?template=new-content-request.md',

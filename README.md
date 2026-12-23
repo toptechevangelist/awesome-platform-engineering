@@ -74,6 +74,7 @@ Glossary Repos: https://github.com/PECommunity/platform-engineering-glossary
 - Caprock Teams https://caprock.dev/teams/ A server a company runs in its own network that records what each developer's coding agents did and what they cost per pull request, 30 days free with the team | 公司在自己网络里运行的服务器，记录每位开发者的编码智能体做了什么，以及每个 pull request 的花费，团队可免费试用 30 天
 - crossplane-doctor https://github.com/efekaya-devops/crossplane-doctor CLI and kubectl plugin that finds Crossplane managed resources stuck on creating or deleting, explains why, and unsticks them safely
 - OpenChoreo starter kit https://github.com/efekaya-devops/openchoreo-starter-kit Local OpenChoreo internal developer platform on k3d with a separate production cluster, cross-cluster promotion and an acceptance suite
+- NodeRings https://noderings.com/ Marketplace and SaaS platform for independent hosting providers; deploy and manage VPS from many providers through one API and MCP server. | 面向独立托管服务商的市场与 SaaS 平台：通过统一 API 和 MCP Server，从多家服务商部署并管理 VPS。
 
 ## <span id="3">3. Conf/Event  会议/活动</span>
 - PlatformCon https://platformcon.com 

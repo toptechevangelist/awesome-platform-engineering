@@ -42,11 +42,33 @@ Glossary Repos: https://github.com/PECommunity/platform-engineering-glossary
 - Qovery https://www.qovery.com/ Deliver Self-Service Infrastructure Faster
 - KusionStack https://kusionstack.io/ Open Tech Stack to build self-service, collaborative, reliable and sustainable Internal Developer Platform.
 - BACK Stack https://backstack.dev/ Build a Developer Platform in seconds: Backstage | Argo CD | Crossplane | Kyverno
+- demo-developer-platform https://github.com/efekaya-devops/demo-developer-platform A runnable reference IDP (Backstage + ArgoCD + Crossplane + Terraform, kind cluster) with the [walkthrough](https://demo.efekaya.io) it backs
 - CNOE https://cnoe.io/ Cloud Native Operational Excellence | CNOE aims at helping platform engineers build their IDP platforms faster and in a more secure way with best practices built in
 - KubeStellar Console https://github.com/kubestellar/console Multi-cluster Kubernetes dashboard with AI-powered operations, real-time observability, and 20+ CNCF project integrations | CNCF Sandbox project for edge-to-cloud platform management [Demo](https://console.kubestellar.io)
-- Ownkube https://ownkube.io AI-enabled developer platform that runs in your own AWS account on k3s or EKS. Git-push deploys, managed Postgres, preview environments per PR, AI error detection. Free on single-node k3s.
+- Ownkube https://ownkube.io A cloud for personal software. Deploy apps, workers, jobs, managed Postgres and Valkey from your coding agent (MCP) or GitHub, with logs, metrics and health checks built in. Prepaid credit from $5 that never expires.
+- Peon https://peon.sh/ Open-source self-hosted Docker PaaS (Vercel/Heroku alternative) with project RBAC, audit logs, and MCP
 - KnoxOps https://knoxops.app/?invite_token=GITHUB26 AI-native ops agent that gives AI agents production-safe execution with human review and a built-in knowledge graph.
 - emisar https://github.com/AndrewDryga/emisar Gives AI agents a controlled way to work on servers through defined actions, policy checks, optional approvals, and host-side validation.
+- CodeOtter https://codeotter.io/ Self-hosted AI pull request reviewer for GitHub, Forgejo and Gitea. Scores PRs, enforces merge gates as status checks and posts inline fixes, using local GGUF models or your own API key.
+- YYLO https://github.com/yylo-dev/yylo Command-line orchestrator for coding agents that runs each task in a dedicated branch/worktree with typed task, validation, merge, and release-readiness boundaries.
+- Latchkey https://latchkey.dev Self-healing GitHub Actions runners with a CLI and MCP server coding agents can drive | 自愈式 GitHub Actions 托管 Runner，提供 CLI 和 MCP Server，让编码智能体直接运行、读取并修复 CI
+- fooboard https://fooboard.dev Browser-only deployment status board for GitHub Actions and AWS Amplify: every repo and stage at a glance, with no backend, sign-up or workflow changes [Demo](https://fooboard.dev/demo)
+- Cloud in a Bottle https://github.com/cloud-in-a-bottle/cloud-in-a-bottle Open source, self-hosted platform that builds apps from Git repos into rootless Podman containers on a user controlled server, each with its own subdomain and optional TCP/UDP ports
+- npmscan https://github.com/salemalem/npmscan-mcp-plugin MCP server and agent skills that check npm dependencies for malware, known vulnerabilities, typosquats and maintainer changes, with a PASS/WARN/FAIL verdict for dependency PRs | npm 依赖安全检查的 MCP Server 与 Agent Skills，识别恶意包、已知漏洞、仿冒包名和维护者变更，并为依赖变更 PR 给出 PASS/WARN/FAIL 结论
+- Light Cloud https://light-cloud.com/ Hosting platform (PaaS) that deploys static sites, containers and APIs from GitHub, GitLab, Bitbucket, a Dockerfile, the lc CLI or a coding agent through its MCP server. Apps scale to zero by default; free plan with $1 of usage each month, no credit card.
+- deed.page https://deed.page Static hosting that coding agents and scripts publish to with one HTTP PUT or a remote MCP server, returning a live https URL; free plan with no signup | 面向 AI 编码智能体的静态托管：一次 HTTP PUT 或通过远程 MCP Server 发布 HTML，返回可访问的 https 地址，免费版无需注册
+- Sengi https://sengi.run/?utm_source=awesome-platform-engineering&utm_medium=listing&utm_campaign=launch-2026-10 GitHub Actions runners on 5 GHz bare-metal AMD Ryzen 9 7950X3D with local NVMe; up to 74% less per build than GitHub's runners, from $0.003/min. One-line runs-on switch | 托管 GitHub Actions Runner，运行在 5 GHz 裸金属 AMD Ryzen 9 7950X3D 和本地 NVMe 上；每次构建成本比 GitHub 官方 Runner 最多低 74%，每分钟 $0.003 起，只需修改一行 runs-on
+- Easypanel https://easypanel.io/ A proprietary self-hosted server panel for deploying Git repositories, Docker images and Docker Compose, with databases and automatic SSL certificates.
+- SuperCI https://superci.dev/ GitHub Actions on the cheapest AWS spot machines, in your own account, at AWS's price with nothing added: $0.0008 a minute for 2 vCPU. One command; no servers or Kubernetes. Free and open source | 在你自己账户里最便宜的 AWS Spot 机器上运行 GitHub Actions，按 AWS 原价、不加价：2 vCPU 每分钟 $0.0008。一条命令，无需服务器或 Kubernetes。免费开源
+- BrewPage https://brewpage.app/ Free hosting that coding agents, CI jobs and scripts publish HTML pages, static sites, Markdown, JSON and files to with one POST, a remote MCP server or a GitHub Action, returning a shareable https link; no signup or API key | 免费托管：编码智能体、CI 任务和脚本通过一次 POST、远程 MCP Server 或 GitHub Action 发布 HTML 页面、静态站点、Markdown、JSON 和文件，返回可分享的 https 链接；无需注册或 API 密钥
+- Forge https://github.com/reliant-labs/forge Open-source (Apache-2.0) Go + React framework and CLI that gives each app its golden path from the first commit: a one-command dev stack, environments, secrets, releases built once and promoted by digest, OpenTelemetry tracing and default alerts. Declare a workload once and bind each environment to Kubernetes, Docker Compose, host processes or Reliant hosting | 开源（Apache-2.0）Go + React 框架与 CLI，从第一次提交起为每个应用提供黄金路径：一条命令启动开发环境，多环境、密钥管理、一次构建按 digest 晋级的发布、OpenTelemetry 追踪和默认告警。工作负载只声明一次，每个环境可绑定到 Kubernetes、Docker Compose、主机进程或 Reliant 托管
+- Buddy.Works https://buddy.works/ Agentic cloud for pipelines, isolated Ubuntu sandboxes, environments and versioned artifacts, driven from the UI, YAML, the bdy CLI, the REST API or a coding agent through its skill and remote MCP server | 智能体云平台：提供流水线、隔离的 Ubuntu 沙箱、环境和版本化制品，可通过界面、YAML、bdy CLI、REST API 操作，也可由编码智能体通过 Skill 和远程 MCP Server 操作
+- Protem https://github.com/iLLeniumStudios/protem Just-in-time privileged access for Kubernetes: time-bound, approval-gated RBAC across clusters, removed automatically when it expires
+- Agent Barn https://github.com/aai-labs/agent-barn Open-source (Apache-2.0) control plane for AI agents, deployed with Helm on your own Kubernetes cluster | 开源（Apache-2.0）的 AI 智能体控制平面，通过 Helm 部署在你自己的 Kubernetes 集群上
+- EnvMap https://github.com/ammar-hassoun/envmap Open-source (Apache-2.0) self-hosted DevOps control plane: multi-cluster Kubernetes UI, GitOps values through Git, certificate tracking, a PAM that records SSH, RDP and VNC sessions, and an MCP server for AI clients. Helm or Docker Compose.
+- LogBrew https://logbrew.co Application monitoring and error tracking that links each issue to its logs, trace, and release, with an MCP server so coding agents can read production errors. Generous free tier, no card needed | 应用监控与错误追踪，每个问题都关联日志、链路追踪和发布版本，并提供 MCP 服务器，让编码智能体直接读取线上错误。免费额度充足，无需绑卡
+- PreviewShip https://previewship.com/ Instant static preview hosting for HTML, Markdown, PDF, and pre-built frontend folders (dist/build/out) with a fixed shareable HTTPS URL, version rollback, CLI (npx previewship), VS Code extension, and local stdio MCP server (npx previewship-mcp); includes a 24-hour no-signup guest preview and a free tier | 面向开发者与 AI 编码工作流的静态预览托管平台：上传单个 HTML、Markdown、PDF 或静态构建目录（dist/build/out）即可生成固定可分享的 HTTPS 预览链接并支持版本回滚，提供浏览器免注册 24 小时预览、免费套餐、CLI（npx previewship）、VS Code 扩展与本地 MCP Server（npx previewship-mcp）
+- CI Router https://ci-router.com/ Runs GitHub Actions jobs faster and up to 50x cheaper by routing each job to the best of 15+ compute providers. One-line `runs-on` switch; paid plan with included compute credit. | 更快、最高可便宜 50 倍地运行 GitHub Actions：按任务在 15+ 计算提供商中选择最佳 Runner，只需修改一行 `runs-on`
 - crossplane-doctor https://github.com/efekaya-devops/crossplane-doctor CLI and kubectl plugin that finds Crossplane managed resources stuck on creating or deleting, explains why, and unsticks them safely
 - OpenChoreo starter kit https://github.com/efekaya-devops/openchoreo-starter-kit Local OpenChoreo internal developer platform on k3d with a separate production cluster, cross-cluster promotion and an acceptance suite
 
@@ -97,6 +119,7 @@ Glossary Repos: https://github.com/PECommunity/platform-engineering-glossary
 - [Platform Tooling - Explore the right tools to build your Internal Developer Platform](https://platformengineering.org/platform-tooling)
 - [Platform tooling to build your Internal Developer Platform](https://internaldeveloperplatform.org/platform-tooling/)
 - [Curated list of tools and resources for Platform Engineering](https://hospodarets.com/awesome-platform-engineering/)
+- [Ultimate Platform Engineering Guide](https://github.com/mchittineni/ultimate-platform-engineering-guide) - 262 platform engineering interview questions across 20 topics (internal developer platforms, golden paths, multi-tenancy, policy as code, FinOps), each with a worked example.
 
 
 ## <span id="8">8. Blog/Website 博客/站点</span>
@@ -115,6 +138,7 @@ Glossary Repos: https://github.com/PECommunity/platform-engineering-glossary
 - Devtron https://devtron.ai/blog
 - CTO.ai https://cto.ai/blog/
 - Salaboy https://salaboy.com
+- Efe Kaya https://efekaya.io/blog — platform engineering & IDP economics (DORA metrics, golden paths, ROI/build-vs-buy)
 
 
 ## <span id="9">9. Article 文章</span>
@@ -179,6 +203,7 @@ Glossary Repos: https://github.com/PECommunity/platform-engineering-glossary
 - 2023-7-19 [How platform teams get stuff done](https://martinfowler.com/articles/platform-teams-stuff-done.html)
 - 2023-11-22 [How to Be an Effective Platform Engineering Team](https://thenewstack.io/how-to-be-an-effective-platform-engineering-team/)
 - 2024-3-19 [Measuring Developer Productivity via Humans](https://martinfowler.com/articles/measuring-developer-productivity-humans.html)
+- 2026-11-1 Marian Kamenistak [Platform Team Business Case: 1 Quarter In, 3 Back](https://www.marian.coach/blog/platform-team-business-case/)
 
 ## <span id="10">10. Chinese Article 中文文章</span>
 

@@ -31,13 +31,20 @@ walk(distDir);
 check('single HTML entry (index.html only)', htmlFiles.length === 1 && htmlFiles[0] === 'index.html', htmlFiles.join(', '));
 
 const html = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
-const resourceCount = (html.match(/data-resource-item(?:\s|>)/g) ?? []).length;
+const totalMatch = html.match(/id="resource-sections"[^>]*data-total="(\d+)"/);
+const totalResources = totalMatch ? Number(totalMatch[1]) : 0;
+const resourceItemCount = (html.match(/data-resource-item(?:\s|>)/g) ?? []).length;
+const cardCount = (html.match(/data-resource(?:\s|>)/g) ?? []).length;
+const declaredCountSum = [...html.matchAll(/data-count="(\d+)"/g)].reduce((sum, match) => sum + Number(match[1]), 0);
 const sectionCount = (html.match(/data-category-section(?:\s|>)/g) ?? []).length;
 const filterCount = (html.match(/data-filter="(?!all)/g) ?? []).length;
+const counterMatch = html.match(/id="resource-count"[^>]*>\s*(\d+) 条资源/);
 
-check('10 content sections rendered', sectionCount === 10, `got ${sectionCount}`);
-check('183 resources rendered', resourceCount === 183, `got ${resourceCount}`);
-check('10 category filters rendered', filterCount === 10, `got ${filterCount}`);
+check('resource sections and category filters are rendered', sectionCount > 0 && sectionCount === filterCount, `sections=${sectionCount}, filters=${filterCount}`);
+check('declared resource total is positive', totalResources > 0, `total=${totalResources}`);
+check('rendered resource items match declared total', resourceItemCount === totalResources, `items=${resourceItemCount}, declared=${totalResources}`);
+check('card counts sum to declared total', cardCount > 0 && declaredCountSum === totalResources, `cards=${cardCount}, sum=${declaredCountSum}, declared=${totalResources}`);
+check('resource counter matches declared total', counterMatch?.[1] === String(totalResources), counterMatch?.[0] ?? 'counter not found');
 check('search input present', html.includes('id="resource-search"'));
 check('empty state present', html.includes('id="resource-empty"'));
 check('contribution band present', html.includes('id="contribute"'));

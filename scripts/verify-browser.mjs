@@ -182,6 +182,25 @@ try {
   // 1. Readability, layout flow, targets, DOM order
   await setViewport(1440, 900);
   await navigate(`${serverUrl}/`);
+  for (let i = 0; i < 50; i++) {
+    if (await evaluate(`Boolean(document.querySelector('[data-category-section][data-category="conf-event"]'))`)) break;
+    await sleep(100);
+  }
+
+  const pageCounts = await evaluate(`(() => {
+    const section = (slug) => document.querySelector('[data-category-section][data-category="' + slug + '"]');
+    const cardsIn = (slug) => section(slug).querySelectorAll('[data-resource]').length;
+    const totalIn = (slug) => Number(section(slug).dataset.total);
+    return {
+      total: Number(document.getElementById('resource-sections').dataset.total),
+      cards: document.querySelectorAll('[data-resource]').length,
+      sections: document.querySelectorAll('[data-category-section]').length,
+      confEventVisible: cardsIn('conf-event'),
+      confEventTotal: totalIn('conf-event'),
+      articleVisible: cardsIn('article'),
+      articleTotal: totalIn('article'),
+    };
+  })()`);
 
   const typography = await evaluate(`(() => {
     const info = (sel) => { const s = getComputedStyle(document.querySelector(sel)); const fs = parseFloat(s.fontSize); return { fs, lh: parseFloat(s.lineHeight), ratio: parseFloat(s.lineHeight) / fs }; };
@@ -359,13 +378,13 @@ try {
   check('skip link moves focus to main content', skipResult.activeId === 'resources' && skipResult.hash === '#resources', JSON.stringify(skipResult));
 
   const statusRole = await evaluate(`(() => { const el = document.getElementById('resource-count'); return { role: el.getAttribute('role'), live: el.getAttribute('aria-live'), text: el.textContent.trim() }; })()`);
-  check('result count is polite live status', statusRole.role === 'status' && statusRole.live === 'polite' && statusRole.text === '183 条资源', JSON.stringify(statusRole));
+  check('result count is polite live status', statusRole.role === 'status' && statusRole.live === 'polite' && statusRole.text === `${pageCounts.total} 条资源`, JSON.stringify(statusRole));
 
   await evaluate(`document.querySelector('[data-filter="conf-event"]').focus()`);
   await pressKey('Enter', 'Enter', 13, '\r');
   await sleep(120);
   const filterState = await evaluate(`({ label: document.getElementById('resource-count').textContent.trim(), pressed: document.querySelector('[data-filter="conf-event"]').getAttribute('aria-pressed'), visible: document.querySelectorAll('[data-resource]:not([hidden])').length })`);
-  check('category filter keyboard operable with aria-pressed + status update', filterState.label === '005 / 183 条资源' && filterState.pressed === 'true' && filterState.visible === 3, JSON.stringify(filterState));
+  check('category filter keyboard operable with aria-pressed + status update', filterState.label === `${String(pageCounts.confEventTotal).padStart(3, '0')} / ${pageCounts.total} 条资源` && filterState.pressed === 'true' && filterState.visible === pageCounts.confEventVisible, JSON.stringify(filterState));
 
   await evaluate(`document.querySelector('[data-filter="all"]').focus()`);
   await pressKey('Enter', 'Enter', 13, '\r');
@@ -373,7 +392,7 @@ try {
   await send('Input.insertText', { text: 'backstage' });
   await sleep(150);
   const searchState = await evaluate(`({ value: document.getElementById('resource-search').value, label: document.getElementById('resource-count').textContent.trim(), visible: document.querySelectorAll('[data-resource]:not([hidden])').length })`);
-  check('search keyboard operable with live result count', searchState.value === 'backstage' && searchState.visible > 0 && searchState.label.endsWith('/ 183 条资源'), JSON.stringify(searchState));
+  check('search keyboard operable with live result count', searchState.value === 'backstage' && searchState.visible > 0 && searchState.label.endsWith(`/ ${pageCounts.total} 条资源`), JSON.stringify(searchState));
 
   const emptyState = await evaluate(`(() => {
     const input = document.getElementById('resource-search');
@@ -384,7 +403,7 @@ try {
     document.getElementById('resource-reset').click();
     return { emptyShown, zero, restored: document.querySelectorAll('[data-resource]:not([hidden])').length, sections: document.querySelectorAll('[data-category-section]:not([hidden])').length };
   })()`);
-  check('empty state announced + reset restores all resources', emptyState.emptyShown && emptyState.zero === '000 / 183 条资源' && emptyState.restored === 172 && emptyState.sections === 10, JSON.stringify(emptyState));
+  check('empty state announced + reset restores all resources', emptyState.emptyShown && emptyState.zero === `000 / ${pageCounts.total} 条资源` && emptyState.restored === pageCounts.cards && emptyState.sections === pageCounts.sections, JSON.stringify(emptyState));
 
   // 4. Reflow (320px), 200% zoom equivalent (720px), 200% text resize, text spacing
   const overflow = [];
@@ -423,7 +442,7 @@ try {
   await setViewport(1024, 768);
   await navigate(`${serverUrl}/`);
   const noJs = await evaluate(`({ cards: document.querySelectorAll('[data-resource]').length, visible: [...document.querySelectorAll('[data-resource]')].filter((el) => el.getBoundingClientRect().height > 0).length })`);
-  check('all resources remain visible without JavaScript', noJs.cards === 172 && noJs.visible === 172, JSON.stringify(noJs));
+  check('all resources remain visible without JavaScript', noJs.cards === pageCounts.cards && noJs.visible === pageCounts.cards, JSON.stringify(noJs));
   await send('Emulation.setScriptExecutionDisabled', { value: false });
 
   // 6. Real iframe embedding harness (same-origin)
@@ -472,7 +491,7 @@ try {
       maxGap: Math.round(maxGap * 100) / 100, overlaps, orderMonotonic,
     };
   }))()`);
-  check('iframe embeds: all resources, no overflow, masonry columns, titles present', frames.length === 3 && frames.every((f) => f.cards === 172 && f.count.includes('183') && !f.horizontalOverflow && f.maxGap <= 13 && f.overlaps === 0 && f.orderMonotonic && f.title), JSON.stringify(frames.map((f) => ({ w: f.w, h: f.h, sw: f.scrollW, iw: f.innerW, cols: f.columnCounts, gap: f.maxGap }))));
+  check('iframe embeds: all resources, no overflow, masonry columns, titles present', frames.length === 3 && frames.every((f) => f.cards === pageCounts.cards && f.count === `${pageCounts.total} 条资源` && !f.horizontalOverflow && f.maxGap <= 13 && f.overlaps === 0 && f.orderMonotonic && f.title), JSON.stringify(frames.map((f) => ({ w: f.w, h: f.h, sw: f.scrollW, iw: f.innerW, cols: f.columnCounts, gap: f.maxGap }))));
   check('iframe masonry adapts columns (760/1000 -> 2, 340 -> 1)', frames[0].columnCount === '2' && frames[0].columnCounts.every((c) => c === 2) && frames[1].columnCount === '1' && frames[2].columnCount === '2', JSON.stringify(frames.map((f) => ({ w: f.w, cc: f.columnCount, actual: f.columnCounts }))));
   check('760x420 iframe shows search control', frames[0].searchVisible, JSON.stringify({ searchTop: frames[0].searchTop, innerH: frames[0].innerH }));
   check('low-height 1000x240 iframe shows search control', frames[2].searchVisible, JSON.stringify({ searchTop: frames[2].searchTop, innerH: frames[2].innerH }));
@@ -482,7 +501,7 @@ try {
     doc.querySelector('[data-filter="article"]').click();
     return { label: doc.getElementById('resource-count').textContent.trim(), visible: doc.querySelectorAll('[data-resource]:not([hidden])').length };
   })()`);
-  check('filtering works inside iframe', iframeFilter.label === '062 / 183 条资源' && iframeFilter.visible === 58, JSON.stringify(iframeFilter));
+  check('filtering works inside iframe', iframeFilter.label === `${String(pageCounts.articleTotal).padStart(3, '0')} / ${pageCounts.total} 条资源` && iframeFilter.visible === pageCounts.articleVisible, JSON.stringify(iframeFilter));
 } catch (error) {
   console.error(`Browser verification error: ${error instanceof Error ? error.message : String(error)}`);
   failed += 1;

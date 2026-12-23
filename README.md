@@ -65,6 +65,7 @@ Glossary Repos: https://github.com/PECommunity/platform-engineering-glossary
 - Buddy.Works https://buddy.works/ Agentic cloud for pipelines, isolated Ubuntu sandboxes, environments and versioned artifacts, driven from the UI, YAML, the bdy CLI, the REST API or a coding agent through its skill and remote MCP server | 智能体云平台：提供流水线、隔离的 Ubuntu 沙箱、环境和版本化制品，可通过界面、YAML、bdy CLI、REST API 操作，也可由编码智能体通过 Skill 和远程 MCP Server 操作
 - Protem https://github.com/iLLeniumStudios/protem Just-in-time privileged access for Kubernetes: time-bound, approval-gated RBAC across clusters, removed automatically when it expires
 - Agent Barn https://github.com/aai-labs/agent-barn Open-source (Apache-2.0) control plane for AI agents, deployed with Helm on your own Kubernetes cluster | 开源（Apache-2.0）的 AI 智能体控制平面，通过 Helm 部署在你自己的 Kubernetes 集群上
+- EnvMap https://github.com/ammar-hassoun/envmap Open-source (Apache-2.0) self-hosted DevOps control plane: multi-cluster Kubernetes UI, GitOps values through Git, certificate tracking, a PAM that records SSH, RDP and VNC sessions, and an MCP server for AI clients. Helm or Docker Compose.
 
 ## <span id="3">3. Conf/Event  会议/活动</span>
 - PlatformCon https://platformcon.com 

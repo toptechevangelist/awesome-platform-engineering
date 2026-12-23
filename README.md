@@ -66,6 +66,7 @@ Glossary Repos: https://github.com/PECommunity/platform-engineering-glossary
 - Protem https://github.com/iLLeniumStudios/protem Just-in-time privileged access for Kubernetes: time-bound, approval-gated RBAC across clusters, removed automatically when it expires
 - Agent Barn https://github.com/aai-labs/agent-barn Open-source (Apache-2.0) control plane for AI agents, deployed with Helm on your own Kubernetes cluster | 开源（Apache-2.0）的 AI 智能体控制平面，通过 Helm 部署在你自己的 Kubernetes 集群上
 - EnvMap https://github.com/ammar-hassoun/envmap Open-source (Apache-2.0) self-hosted DevOps control plane: multi-cluster Kubernetes UI, GitOps values through Git, certificate tracking, a PAM that records SSH, RDP and VNC sessions, and an MCP server for AI clients. Helm or Docker Compose.
+- LogBrew https://logbrew.co Application monitoring and error tracking that links each issue to its logs, trace, and release, with an MCP server so coding agents can read production errors. Generous free tier, no card needed | 应用监控与错误追踪，每个问题都关联日志、链路追踪和发布版本，并提供 MCP 服务器，让编码智能体直接读取线上错误。免费额度充足，无需绑卡
 
 ## <span id="3">3. Conf/Event  会议/活动</span>
 - PlatformCon https://platformcon.com 

@@ -75,6 +75,7 @@ Glossary Repos: https://github.com/PECommunity/platform-engineering-glossary
 - crossplane-doctor https://github.com/efekaya-devops/crossplane-doctor CLI and kubectl plugin that finds Crossplane managed resources stuck on creating or deleting, explains why, and unsticks them safely
 - OpenChoreo starter kit https://github.com/efekaya-devops/openchoreo-starter-kit Local OpenChoreo internal developer platform on k3d with a separate production cluster, cross-cluster promotion and an acceptance suite
 - NodeRings https://noderings.com/ Marketplace and SaaS platform for independent hosting providers; deploy and manage VPS from many providers through one API and MCP server. | 面向独立托管服务商的市场与 SaaS 平台：通过统一 API 和 MCP Server，从多家服务商部署并管理 VPS。
+- JOps for Jenkins https://github.com/PerrinYong/jops-for-jenkins Open-source (Apache-2.0) Agent Skill and zero-dependency Go 1.24 CLI (jops) for Jenkins CI/CD engineering: lets coding agents set up pipelines, track build stage changes concisely, diagnose failures, and verify artifacts without server-side plugins. | 面向编码智能体与开发者的开源（Apache-2.0）Jenkins CI/CD 工程 Skill 与零依赖 Go 1.24 命令行工具（jops），支持流水线搭建、紧凑构建阶段追踪、故障诊断与制品哈希核验，无需安装服务端插件。
 
 ## <span id="3">3. Conf/Event  会议/活动</span>
 - PlatformCon https://platformcon.com 

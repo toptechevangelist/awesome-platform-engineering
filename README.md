@@ -75,6 +75,7 @@ Glossary Repos: https://github.com/PECommunity/platform-engineering-glossary
 - crossplane-doctor https://github.com/efekaya-devops/crossplane-doctor CLI and kubectl plugin that finds Crossplane managed resources stuck on creating or deleting, explains why, and unsticks them safely
 - OpenChoreo starter kit https://github.com/efekaya-devops/openchoreo-starter-kit Local OpenChoreo internal developer platform on k3d with a separate production cluster, cross-cluster promotion and an acceptance suite
 - NodeRings https://noderings.com/ Marketplace and SaaS platform for independent hosting providers; deploy and manage VPS from many providers through one API and MCP server. | 面向独立托管服务商的市场与 SaaS 平台：通过统一 API 和 MCP Server，从多家服务商部署并管理 VPS。
+- ZeroLog Monitoring Converter https://monitoring-converter.zerolog.ch/ Open-source (MIT) Rust/WebAssembly tool that converts monitoring and alerting configuration between Prometheus, Zabbix, PRTG, Checkmk, Nagios, Icinga 2, Grafana and Datadog in the browser, and lists what could not be converted | 开源（MIT）的 Rust/WebAssembly 工具，可在浏览器本地转换 Prometheus、Zabbix、PRTG、Checkmk、Nagios、Icinga 2、Grafana 和 Datadog 之间的监控与告警配置，并列出无法转换的内容
 
 ## <span id="3">3. Conf/Event  会议/活动</span>
 - PlatformCon https://platformcon.com 

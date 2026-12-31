@@ -83,6 +83,7 @@ Glossary Repos: https://github.com/PECommunity/platform-engineering-glossary
 - MergeRamp https://www.mergeramp.com/ Merge queue for GitHub, including private repositories on the GitHub Team plan. In strict mode, each pull request is tested against the latest base branch before GitHub merges it. Free for up to 5 active committers, and for public repositories | GitHub 合并队列，支持 GitHub Team 套餐的私有仓库。在严格模式下，每个 Pull Request 都会先基于最新的目标分支完成测试，再由 GitHub 合并。5 名以内活跃提交者免费，公共仓库免费
 - touchmark https://github.com/bedrock-python/touchmark Keeps shared files (CI workflows, templates, agent instructions) in sync across many repositories: a change in one hub repository opens a pull request in every target, and files a team has edited are left alone. GitHub, GitLab, Gitea and Forgejo, Apache-2.0
 - OpenBuilds https://openbuilds.dev Open-source (Apache-2.0) CI server that you host yourself. It reads Buildkite pipeline files and runs jobs on the open-source Buildkite agent. In beta | 开源（Apache-2.0）的自托管 CI 服务器：读取 Buildkite 流水线文件，并使用开源的 Buildkite agent 运行任务。目前处于测试阶段
+- compose-check https://github.com/motsell/compose-check Zero-dependency MIT Node.js (>=22) ESM CLI, GitHub Action, Buildkite plugin, DevContainer Feature, and Agent Skill running an offline migration-readiness checklist on normalized Docker Compose JSON (review cues for volumes, host paths, images, dependencies, and external resources; exits 1 only on important cues, not a validator or security scanner).
 
 ## <span id="3">3. Conf/Event  会议/活动</span>
 - PlatformCon https://platformcon.com 
